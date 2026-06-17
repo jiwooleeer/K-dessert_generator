@@ -39,6 +39,7 @@ let introPhysicsStarted = false;
 let introPhysicsCleanup = null;
 
   if (!leftTrack || !rightTrack || !pageWrapper) return;
+  window.__kDessertZineReady = true;
 
   const totalSlides = document.querySelectorAll(".left-slide").length;
   let currentIndex = PAGE_INTRO;

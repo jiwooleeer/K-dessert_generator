@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const dragBar = document.querySelector(".drag-bar");
 
   if (!leftTrack || !rightTrack || !pageWrapper) return;
+  window.__kDessertZineReady = true;
 
   const totalSlides = document.querySelectorAll(".left-slide").length;
   let currentIndex = PAGE_INTRO;
