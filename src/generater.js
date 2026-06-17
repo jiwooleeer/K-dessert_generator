@@ -1,14 +1,10 @@
 import "./coffee-sound.js";
 import "./site-audio.js";
 
-const GENERATOR_IMAGE_URLS = import.meta.glob("../image/generater/{before,after}/*.png", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+const GENERATED_IMAGE_IDS = ["image3", "image4", "image5", "image6", "image7", "image8"];
 
 function getGeneratorImageUrl(folder, name) {
-  return GENERATOR_IMAGE_URLS[`../image/generater/${folder}/${name}.png`];
+  return `./image/generater/${folder}/${name}.png`;
 }
 
 const TAG_IMAGES = {
@@ -28,21 +24,7 @@ const BACKGROUND_IMAGES = [
 ];
 
 function getPairedGeneratedImageIds() {
-  const beforeIds = new Set();
-  const afterIds = new Set();
-
-  Object.keys(GENERATOR_IMAGE_URLS).forEach((path) => {
-    const match = path.match(/\/(before|after)\/(image\d+)\.png$/);
-    if (!match) return;
-
-    const [, folder, id] = match;
-    if (folder === "before") beforeIds.add(id);
-    if (folder === "after") afterIds.add(id);
-  });
-
-  return [...beforeIds]
-    .filter((id) => afterIds.has(id))
-    .sort((a, b) => Number(a.replace("image", "")) - Number(b.replace("image", "")));
+  return GENERATED_IMAGE_IDS;
 }
 
 const TEMP_TAG_SETS = [

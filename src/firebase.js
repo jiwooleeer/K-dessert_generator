@@ -1,11 +1,11 @@
 const FIREBASE_VERSION = "10.12.5";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: "AIzaSyATFSu4jdIghYMbm1c5MFQlcV7xLtoyauQ",
+  authDomain: "kdessert-2a040.firebaseapp.com",
+  projectId: "kdessert-2a040",
+  messagingSenderId: "1059656555473",
+  appId: "1:1059656555473:web:e66d3e7922137d995cdef0",
 };
 
 let firebasePromise = null;
