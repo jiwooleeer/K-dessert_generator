@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/style.css">
+
+  <!-- =============================================
+       WEBFONT 1: Neutronic Hangeul (Adobe Typekit)
+       ============================================= -->
+  <script>
+    (function(d) {
+      var config = {
+        kitId: 'alq7npj',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h = d.documentElement,
+      t = setTimeout(function() {
+        h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+      }, config.scriptTimeout),
+      tk = d.createElement("script"),
+      f = false,
+      s = d.getElementsByTagName("script")[0],
+      a;
+      h.className += " wf-loading";
+      tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+      tk.async = true;
+      tk.onload = tk.onreadystatechange = function() {
+        a = this.readyState;
+        if (f || a && a != "complete" && a != "loaded") return;
+        f = true;
+        clearTimeout(t);
+        try { Typekit.load(config) } catch(e) {}
+      };
+      s.parentNode.insertBefore(tk, s);
+    })(document);
+  </script>
+
+  <!-- =============================================
+       WEBFONT 2: Jost (Google Fonts)
+       ============================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="home-page">
+<div id="texturing"><img src="./image/mainpage/texturing.png"
+        alt="텍스쳐링"
+        class="texturing-img"
+      /></div>
+  <header class="site-header">
+    <button type="button" class="coffee-link" data-coffee-sound aria-label="커피 소리 재생">
+      <img src="./image/mainpage/coffee.svg" alt="" class="coffee-img" aria-hidden="true" />
+    </button>
+
+    <nav class="header-nav">
+      <img
+        src="./image/mainpage/folk%20(Stroke).svg"
+        alt=""
+        class="header-folk-img"
+        aria-hidden="true"
+      />
+    </nav>
+
+  </header>
+
+  <main class="home-stage" aria-label="K-DESSERT GENERATER 메인">
+    <section class="home-hero" aria-label="첫 화면">
+      <img src="./image/mainpage/logo.svg" alt="K-DESSERT GENERATER" class="hero-logo-img" />
+
+      <button class="btn-generate" id="btn-generate" type="button" data-target="./generater.html">
+        <img
+          src="./image/mainpage/bt-generate.svg"
+          alt="Generate"
+          class="btn-generate__img"
+        />
+      </button>
+
+      <section class="category-footer" aria-label="웹진 카테고리">
+        <div class="category-grid">
+          <a class="category-item category-item--overload" href="./overload.html" aria-label="OVERLOAD 웹진으로 이동">
+            <span class="category-img-wrap">
+              <img src="./image/mainpage/mg-overload.png" alt="" class="category-img" />
+            </span>
+          </a>
+          <a class="category-item category-item--hybrid" href="./hybrid.html" aria-label="HYBRID 웹진으로 이동">
+            <span class="category-img-wrap">
+              <img src="./image/mainpage/mg-hybrid.png" alt="" class="category-img" />
+            </span>
+          </a>
+          <a class="category-item category-item--texture" href="./texture.html" aria-label="TEXTURE 웹진으로 이동">
+            <span class="category-img-wrap">
+              <img src="./image/mainpage/mg-texture.png" alt="" class="category-img" />
+            </span>
+          </a>
+          <a class="category-item category-item--crossover" href="./crossover.html" aria-label="CROSSOVER 웹진으로 이동">
+            <span class="category-img-wrap">
+              <img src="./image/mainpage/mg-menu.png" alt="" class="category-img" />
+            </span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section class="play-section" aria-label="디저트 플레이 이미지 섹션">
+      <div class="play-marquee" id="play-marquee" aria-label="디저트 플레이 이미지">
+        <div class="play-track">
+          <button class="play-card" type="button" data-theme="texture">
+            <img src="./image/mainpage/play/desserts_1.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-texture.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="crossover">
+            <img src="./image/mainpage/play/desserts_2.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-menu.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="hybrid">
+            <img src="./image/mainpage/play/desserts_3.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-hybrid.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="overload">
+            <img src="./image/mainpage/play/desserts_4.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-overload.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="texture">
+            <img src="./image/mainpage/play/desserts_5.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-texture.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="overload">
+            <img src="./image/mainpage/play/desserts_6.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-overload.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="hybrid">
+            <img src="./image/mainpage/play/desserts_7.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-hybrid.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="texture">
+            <img src="./image/mainpage/play/desserts_8.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-texture.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="crossover">
+            <img src="./image/mainpage/play/desserts_9.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-menu.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="overload">
+            <img src="./image/mainpage/play/desserts_10.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-overload.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="hybrid">
+            <img src="./image/mainpage/play/desserts_11.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-hybrid.png" alt="" class="play-symbol" />
+          </button>
+          <button class="play-card" type="button" data-theme="overload">
+            <img src="./image/mainpage/play/desserts_12.svg" alt="" class="play-img" />
+            <img src="./image/mainpage/mg-overload.png" alt="" class="play-symbol" />
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="playlist-button" id="playlist-toggle" type="button" aria-label="플레이리스트 재생">
+    <img src="./image/mainpage/playlist.svg" alt="" class="playlist-disc" aria-hidden="true" />
+  </button>
+
+  <footer class="site-ticker" aria-label="K-DESSERT GENERATOR 정보">
+    <div class="site-ticker-track" aria-hidden="true">
+      <span>✦ K-DESSERT GENERATOR ✦ GENERATE ◌ ↺ ARCHIVE ⊹ WEBZINE ↺ OVERLOAD | HYBRID | TEXTURE ∞ DESSERTIFICATION → NOT A RECIPE BOOK | NOT A FOOD BLOG | PART GENERATOR, PART WEBZINE ✦ AN ONGOING ARCHIVE OF KOREAN DESSERT EVOLUTION ✦</span>
+      <span>✦ K-DESSERT GENERATOR ✦ GENERATE ◌ ↺ ARCHIVE ⊹ WEBZINE ↺ OVERLOAD | HYBRID | TEXTURE ∞ DESSERTIFICATION → NOT A RECIPE BOOK | NOT A FOOD BLOG | PART GENERATOR, PART WEBZINE ✦ AN ONGOING ARCHIVE OF KOREAN DESSERT EVOLUTION ✦</span>
+    </div>
+  </footer>
+
+  <div class="audio-root" aria-hidden="true">
+    <audio id="site-audio" loop autoplay preload="auto" data-audio-src="https://res.cloudinary.com/dq7zxquky/video/upload/q_auto/f_auto/v1781525598/bgm_kooz8p.mp3"></audio>
+  </div>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script type="module" src="./src/main.js"></script>
+
+</body>
+
+</html>

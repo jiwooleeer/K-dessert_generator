@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Generator — K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/style.css" />
+
+  <script>
+    (function(d) {
+      var config = { kitId: 'alq7npj', scriptTimeout: 3000, async: true },
+      h = d.documentElement,
+      t = setTimeout(function() {
+        h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+      }, config.scriptTimeout),
+      tk = d.createElement("script"),
+      f = false,
+      s = d.getElementsByTagName("script")[0],
+      a;
+      h.className += " wf-loading";
+      tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+      tk.async = true;
+      tk.onload = tk.onreadystatechange = function() {
+        a = this.readyState;
+        if (f || a && a != "complete" && a != "loaded") return;
+        f = true;
+        clearTimeout(t);
+        try { Typekit.load(config) } catch(e) {}
+      };
+      s.parentNode.insertBefore(tk, s);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+</head>
+
+<body class="generator-page">
+  <div id="texturing">
+    <img src="./image/mainpage/texturing.png" alt="" class="texturing-img" />
+  </div>
+
+  <main class="generator-shell" aria-label="K-DESSERT generator result">
+    <section class="generator-preview" aria-label="디저트 프리뷰">
+      <button type="button" class="generator-coffee" data-coffee-sound aria-label="커피 소리 재생">
+        <img src="./image/mainpage/coffee.svg" alt="coffee" />
+      </button>
+
+      <a href="./index.html" class="generator-logo" aria-label="홈으로 이동">
+        <img src="./image/mainpage/logo.svg" alt="K-DESSERT GENERATER" />
+      </a>
+
+      <nav class="generator-nav" aria-label="상단 메뉴">
+        <img src="./image/mainpage/folk%20(Stroke).svg" alt="" class="generator-folk-img" aria-hidden="true" />
+      </nav>
+
+      <div class="side-actions" aria-label="왼쪽 버튼">
+        <a href="./dish.html" aria-label="dish 페이지로 이동">
+          <img src="./image/generater/to dish.svg" alt="to dish" />
+        </a>
+        <button type="button" aria-label="share">
+          <img src="./image/generater/share.svg" alt="share" />
+        </button>
+      </div>
+
+      <div class="dessert-stage">
+        <img class="dessert-background-img" id="dessert-background-image" src="./image/generater/background_grim_1.svg" alt="" />
+        <img class="dessert-img" id="dessert-image" src="./image/generater/before/1.png" alt="" />
+      </div>
+    </section>
+
+    <aside class="info-panel" aria-label="디저트 정보">
+      <section class="info-panel-top">
+        <div class="info-top-inner">
+          <h1 class="dessert-title" id="dessert-title"></h1>
+          <div class="dessert-tags" id="dessert-tags" aria-label="태그"></div>
+
+          <dl class="ingredient-list">
+            <div>
+              <dt>BASE</dt>
+              <dd id="dessert-base"></dd>
+            </div>
+            <div>
+              <dt>FILLING</dt>
+              <dd id="dessert-filling"></dd>
+            </div>
+            <div>
+              <dt>TOPPING</dt>
+              <dd id="dessert-topping"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="info-panel-bottom">
+        <article class="story-block">
+          <h2>BACKGROUND</h2>
+          <p id="dessert-background"></p>
+        </article>
+
+        <article class="story-block story-block--peak">
+          <h2>PEAK</h2>
+          <p id="dessert-peak"></p>
+        </article>
+
+        <button type="button" class="regenerate-btn" id="regenerate-button" aria-label="Regenerate">
+          <span>Regenerate</span>
+        </button>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/generater.js"></script>
+</body>
+
+</html>

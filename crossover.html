@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CROSSOVER — K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/crossover.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <script>
+    (function(d) {
+      var config = { kitId: 'alq7npj', scriptTimeout: 3000, async: true },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="texturing">
+    <img src="./image/mainpage/texturing.png" alt="" class="texturing-img" />
+  </div>
+
+  <div class="page-wrapper is-intro" data-page="0">
+    <section class="left-panel" aria-label="CROSSOVER 이미지 패널">
+      <div class="left-header">
+        <h1 class="left-title jost">CROSSOVER</h1>
+      </div>
+
+      <div class="left-viewport">
+        <div class="left-track">
+          <div class="left-slide left-slide--intro" data-page="0">
+            <img src="./image/crossover/mg-crossover.png" alt="" class="intro-static-img" />
+          </div>
+
+          <div class="left-slide" data-page="1">
+            <img src="./image/crossover/mg-crossover.png" alt="" class="intro-static-img intro-static-img--small" />
+          </div>
+
+          <div class="left-slide" data-page="2">
+            <img src="./image/crossover/mg-crossover.png" alt="" class="intro-static-img intro-static-img--small" />
+          </div>
+
+          <div class="left-slide" data-page="3">
+            <img src="./image/crossover/grim1-crossover.svg" alt="쪽파 베이글" class="graphic-img" style="transform: scale(0.9);" />
+          </div>
+
+          <div class="left-slide" data-page="4">
+            <img src="./image/crossover/grim2-crossover.svg" alt="식사 재료가 들어간 베이커리" class="graphic-img" style="transform: scale(0.9);" />
+          </div>
+
+          <div class="left-slide" data-page="5">
+            <img src="./image/crossover/grim3-crossover.svg" alt="쪽파 크림치즈 베이글" class="graphic-img" style="transform: scale(0.95);" />
+          </div>
+
+          <div class="left-slide" data-page="6">
+            <img src="./image/crossover/grim4-crossover.svg" alt="익숙한 재료의 새로운 맥락" class="graphic-img" style="transform: scale(1.04);" />
+          </div>
+
+          <div class="left-slide left-slide--multi other-dessert-list" data-page="7">
+            <img src="./image/crossover/grim5-1-crossover.svg" alt="식사 메뉴 디저트 1" class="graphic-img other-dessert-img other-dessert-img--crossover-1" data-other="other-1" tabindex="0" />
+            <img src="./image/crossover/grim5-2-crossover.svg" alt="식사 메뉴 디저트 2" class="graphic-img other-dessert-img other-dessert-img--crossover-2" data-other="other-2" tabindex="0" />
+            <img src="./image/crossover/grim5-3-crossover.svg" alt="식사 메뉴 디저트 3" class="graphic-img other-dessert-img other-dessert-img--crossover-3" data-other="other-3" tabindex="0" />
+          </div>
+
+          <div class="left-slide left-slide--interaction" data-page="8">
+            <canvas id="physicsCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="drag-bar" aria-label="페이지 드래그 이동">
+      <img src="./image/crossover/drag-texture.png" alt="" class="drag-icon" aria-hidden="true" />
+    </div>
+
+    <aside class="right-panel" aria-label="CROSSOVER 텍스트 패널">
+      <nav class="right-nav">
+        <a href="#" class="nav-btn-img" aria-label="언어 선택">
+          <img src="./image/overload/bt-language.svg" alt="KR" class="nav-btn-img__img" />
+        </a>
+        <a href="./index.html" class="nav-btn-img" aria-label="홈으로">
+          <img src="./image/overload/bt-home.svg" alt="home" class="nav-btn-img__img" />
+        </a>
+      </nav>
+
+      <div class="right-viewport">
+        <div class="right-track">
+          <div class="right-slide right-slide--blank" data-page="0" aria-hidden="true"></div>
+
+          <div class="right-slide" data-page="1">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT IT IS</h2>
+              <div class="content-body web-body">
+                <p>식사 메뉴의 디저트화는 원래 식사에서 쓰이던 재료를 디저트 포맷 안으로 가져오는 방식이다. 명란, 쪽파, 마늘, 잠봉, 트러플. 짭짤하고 향이 강한 재료들이 빵과 크림 안으로 들어온다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="2">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>물론 짭짤한 재료를 빵에 넣는 것 자체는 새로운 일이 아니다. 잠봉뵈르는 프랑스의 대표적인 샌드위치이고, 훈제연어 베이글은 미국에서 흔한 메뉴다. <span class="highlight-text">한국이 다른 것은 이것을 소비하는 방식이다.</span> 원래는 식사였던 재료들이 디저트 매대에 올라가고, 사람들은 그것을 한 끼 대신이 아니라 경험으로 소비한다. 식사 재료가 한국에서 디저트의 문법 안으로 들어온 것이다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="3">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT HAPPENED</h2>
+              <div class="content-body web-body">
+                <p>베이글은 원래 크림치즈와 훈제연어를 곁들여 먹는 빵이다. 한국에 들어온 베이글은 조금 달랐다. 속을 가득 채운 크림치즈 안에 쪽파와 마늘이 들어갔다. 쪽파는 원래 부침개나 된장찌개에 들어가는 식사 재료다. 그것이 크림치즈와 섞여 베이글 안으로 들어왔다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="4">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>쪽파 다음에는 명란이 들어왔고, 트러플이 들어왔다. 소금빵에는 명란마요가 들어갔고, 잠봉 크루아상도 인기를 얻었다. 한때는 이색적으로 보였던 조합들이 어느새 카페와 베이커리의 대표 메뉴가 됐다. 쪽파 베이글이 보여준 가능성은 하나의 메뉴에 머물지 않았다. 식사 재료가 디저트 안으로 들어오는 흐름은 점점 더 자연스러운 선택지가 되어갔다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="5">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>2021년 런던베이글뮤지엄<span class="footnote-number">*</span>은 쪽파 크림치즈 베이글을 앞세워 안국동에 문을 열었다. 연어나 햄이 아니라 쪽파가 들어간 베이글이었다. 이 메뉴는 곧 SNS를 통해 퍼졌고, 매장 앞에는 긴 줄이 생겼다. 쪽파 크림치즈 베이글은 한국 베이글 열풍의 상징이 됐다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">*이름에 런던이 들어가지만 영국 브랜드와 무관한 한국 브랜드다. 쪽파 크림치즈, 트러플 크림치즈, 무화과 베이글 같은 메뉴가 SNS를 통해 확산되며 한국 베이글 열풍의 중심이 됐다.</p>
+                <p class="footnote">식품외식경제, 〈창간 28주년 K-디저트 흥망성쇠〉, 2024.07.11.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="6">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHY</h2>
+              <div class="content-body web-body">
+                <p>사람들이 찾던 것은 <span class="highlight-text">익숙함과 새로움이 공존하는 경험</span>이었다. 쪽파, 명란, 마늘은 누구나 아는 맛이다. 원래는 밥상 위에 올라오던 재료들이다. 그런데 그것이 크림치즈와 만나고, 베이글과 만나고, 소금빵 안으로 들어간다. 달라진 것은 재료가 아니라 그것이 등장하는 맥락이다.</p>
+                <p>식사에서 먹던 재료가 디저트 안으로 들어오는 순간 익숙한 맛은 새로운 경험이 된다. 처음 보는 조합인데도 낯설지 않은 이유가 여기에 있다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="7">
+            <div class="right-content other-content">
+              <h2 class="content-title web-title other-title">OTHERS</h2>
+              <div class="content-body web-body other-default">
+                <p>왼쪽의 디저트에 커서를 올려보세요!</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-1">
+                <p>짭짤한 빵 재료가 크림과 만나면 식사와 디저트의 경계가 흐려진다. 익숙한 재료가 다른 진열대에 놓이는 순간, 사람들은 그것을 새로운 경험으로 소비한다.</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-2">
+                <p>호박, 쪽파, 명란처럼 밥상에서 보던 재료는 디저트 안에서 낯선 장면을 만든다. 하지만 맛의 기억은 익숙하기 때문에 조합은 의외로 빠르게 받아들여진다.</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-3">
+                <p>식사 메뉴의 디저트화는 재료 자체보다 맥락을 바꾸는 방식이다. 한 끼의 재료가 카페 메뉴가 되고, 카페 메뉴가 다시 유행의 언어가 된다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="8">
+            <div class="right-content interaction-content">
+              <h2 class="content-title web-title">COME</h2>
+              <div class="content-body web-body">
+                <p>어떤 식사 재료를 디저트로 바꿔보고 싶나요?<br>새로운 크로스오버 디저트를 그려주세요.</p>
+              </div>
+
+              <div class="draw-board">
+                <img src="./image/crossover/canvas.svg" alt="" class="draw-board-frame" aria-hidden="true" />
+                <canvas id="drawCanvas"></canvas>
+                <button id="undoDrawingBtn" class="draw-icon-btn" type="button" aria-label="되돌리기">
+                  <img src="./image/crossover/back.svg" alt="" aria-hidden="true" />
+                </button>
+                <button id="submitDrawingBtn" class="draw-icon-btn draw-icon-btn--send" type="button" aria-label="제출">
+                  <img src="./image/crossover/send.svg" alt="" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/crossover.js"></script>
+</body>
+</html>

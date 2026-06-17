@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TEXTURE — K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/texture.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <script>
+    (function(d) {
+      var config = { kitId: 'alq7npj', scriptTimeout: 3000, async: true },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="texturing">
+    <img src="./image/mainpage/texturing.png" alt="" class="texturing-img" />
+  </div>
+
+  <div class="page-wrapper is-intro" data-page="0">
+    <section class="left-panel" aria-label="TEXTURE 이미지 패널">
+      <div class="left-header">
+        <h1 class="left-title jost">TEXTURE</h1>
+      </div>
+
+      <div class="left-viewport">
+        <div class="left-track">
+          <div class="left-slide left-slide--intro" data-page="0">
+            <img src="./image/texture/mg-texture.png" alt="" class="intro-static-img" />
+          </div>
+
+          <div class="left-slide" data-page="1">
+            <img src="./image/texture/mg-texture.png" alt="" class="intro-static-img intro-static-img--small" />
+          </div>
+
+          <div class="left-slide" data-page="2">
+            <img src="./image/texture/grim1-texture.svg" alt="크루아상" class="graphic-img" style="transform: scale(0.95);" />
+          </div>
+
+          <div class="left-slide" data-page="3">
+            <img src="./image/texture/grim2-texture.svg" alt="크룽지" class="graphic-img" style="transform: scale(0.97);" />
+          </div>
+
+          <div class="left-slide" data-page="4">
+            <img src="./image/texture/grim3-texture.svg" alt="여러 크룽지" class="graphic-img" style="transform: scale(1.25);" />
+          </div>
+
+          <div class="left-slide" data-page="5">
+            <img src="./image/texture/grim4-texture.svg" alt="식감이 다양한 디저트" class="graphic-img" style="transform: scale(1);" />
+          </div>
+
+          <div class="left-slide" data-page="6">
+            <img src="./image/texture/grim5-texture.svg" alt="크룽지 기사 화면" class="graphic-img wide-img" style="transform: scale(0.9);" />
+          </div>
+
+          <div class="left-slide left-slide--multi other-dessert-list" data-page="7">
+            <img src="./image/texture/grim6-1-texture.svg" alt="텍스처 변주 디저트 1" class="graphic-img other-dessert-img other-dessert-img--texture-1" data-other="other-1" tabindex="0" />
+            <img src="./image/texture/grim6-2-texture.svg" alt="텍스처 변주 디저트 2" class="graphic-img other-dessert-img other-dessert-img--texture-2" data-other="other-2" tabindex="0" />
+          </div>
+
+          <div class="left-slide left-slide--interaction" data-page="8">
+            <canvas id="physicsCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="drag-bar" aria-label="페이지 드래그 이동">
+      <img src="./image/texture/drag-texture.png" alt="" class="drag-icon" aria-hidden="true" />
+    </div>
+
+    <aside class="right-panel" aria-label="TEXTURE 텍스트 패널">
+      <nav class="right-nav">
+        <a href="#" class="nav-btn-img" aria-label="언어 선택">
+          <img src="./image/overload/bt-language.svg" alt="KR" class="nav-btn-img__img" />
+        </a>
+        <a href="./index.html" class="nav-btn-img" aria-label="홈으로">
+          <img src="./image/overload/bt-home.svg" alt="home" class="nav-btn-img__img" />
+        </a>
+      </nav>
+
+      <div class="right-viewport">
+        <div class="right-track">
+          <div class="right-slide right-slide--blank" data-page="0" aria-hidden="true"></div>
+
+          <div class="right-slide" data-page="1">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT IT IS</h2>
+              <div class="content-body web-body">
+                <p>한국에서 디저트를 묘사하는 언어는 유독 풍부하다.<br>
+                  겉바속촉, 겉바속쫀, 쫀득, 꾸덕, 녹진. 
+                  <span class="highlight-text">맛을 설명하기보다 먼저 식감을 이야기하는 나라다.</span></p>
+                <p>텍스처 변주는 바로 그 지점을 건드린다. 재료나 맛을 바꾸는 대신 식감을 의도적으로 변형하는 방식이다. 원래 폭신한 것을 바삭하게 만들고, 원래 바삭한 것을 쫀득하게 만든다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="2">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT HAPPENED</h2>
+              <div class="content-body web-body">
+                <p>크루아상<span class="footnote-number">*</span>은 
+                  반죽을 얇게 밀고 버터를 겹겹이 바른 뒤 접는 과정을 반복해 만든다. 오
+                  븐에 들어가면 그 층이 부풀어 오르며 특유의 결이 생긴다. 
+                  가볍게 부서지고, 버터 향이 나고, 씹을수록 층이 느껴진다. 
+                  프랑스에서 크루아상은 그 형태 그대로 먹는 것이 기본이다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">* 프랑스를 대표하는 페이스트리. 반죽과 버터를 여러 번 접어 층을 만드는 '라미네이션(lamination)' 기법으로 만든다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="3">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>2022년 말 콘텐츠 커머스 플랫폼 ‘우리의식탁’이 인스타그램에 크룽지 레시피를 올렸다. 
+                  냉동 크루아상 생지를 납작하게 눌러 에어프라이어에 굽는 방식이었다. 
+                  크루아상은 원래 부풀어야 완성되는 빵인데, 크룽지는 그 반대였다. 
+                  일부러 눌러 납작하게 만들고 폭신함 대신 누룽지같은 바삭함만 남겼다. 
+                  </p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">우리의 식탁 인스타그램 크룽지 레시피 게시물 (2022.11)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="4">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>이 레시피는 SNS를 통해 빠르게 퍼졌다. 
+                  에어프라이어만 있으면 집에서도 만들 수 있었기 때문이다. 
+                  2023년 2월 현대그린푸드가 베이커리 브랜드 베즐리를 통해 정식 
+                  제품으로 출시하면서 크룽지는 홈카페 레시피를 넘어 카페 메뉴가 됐다. 
+                  이후 마카다미아를 올린 버전, 트러플 오일을 더한 버전, 
+                  길이 60cm짜리 대왕 크룽지까지 등장했다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">한국경제, 〈현대그린푸드 베즐리, 
+                  트러플 오일 더한 블랙라벨 트러플 크룽지 출시〉, 2023.06.20.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="5">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHY</h2>
+              <div class="content-body web-body">
+                <p>크룽지가 유행한 이유는 단순히 새로운 디저트였기 때문이 아니다. 
+                  크루아상의 맛은 그대로 두고 식감만 극적으로 바꿨기 때문이다.</p>
+                <p>한국인은 오래전부터 <span class="highlight-text">‘씹는 맛’</span>에 
+                  민감한 식문화를 가지고 있다. 떡, 젤리, 쫄면, 오징어처럼 
+                  저작감이 강한 음식이 일상 깊이 자리잡혀 있고, 
+                  겉바속촉·겉바속쫀 같은 식감 묘사어가 디저트 리뷰의 공식 언어가 된 나라다. 
+                  크룽지는 그 감각을 정확히 건드렸다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="6">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>여기에 접근성도 더해졌다. 
+                  크로플 유행 이후 냉동 크루아상 생지는
+                   이미 대형마트와 온라인몰에서 쉽게 구할 수 있는 재료가 됐다. 
+                   코로나 시기를 거치며 홈베이킹 문화도 널리 퍼졌다.<br> 
+                   특별한 기술 없이도 식감을 바꿀 수 있다는 점은 크룽지를 
+                   누구나 따라 할 수 있는 텍스처 변주로 만들었다. 
+                   재료도, 버터 향도 그대로지만 소비자는 이를 전혀 다른 디저트처럼 받아들인다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">레이디경향, 〈크루아상에서 크룽지까지〉, 2023.01.19.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="7">
+            <div class="right-content other-content">
+              <h2 class="content-title web-title other-title">OTHERS</h2>
+              <div class="content-body web-body other-default">
+                <p>왼쪽의 디저트에 커서를 올려보세요!</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-1">
+                <p>동결건조는 원래 식품을 오래 보관하기 위한 기술이다. 
+                  그런데 최근에는 식감을 바꾸는 데 더 자주 쓰인다.<br>
+
+딸기와 라즈베리 같은 부드러운 과일은 수분이 빠지면서 파삭하게 부서지는 과자가 된다. 
+초콜릿을 입힌 동결건조 딸기는 겉은 단단하고 속은 가볍다. 
+원래 촉촉했던 과일이 전혀 다른 식감의 재료가 된 것이다.<br>
+
+동결건조 사탕과 마시멜로를 먹는 영상이 유행한 것도 마찬가지다. 
+재료는 그대로인데 씹는 경험이 달라진다. 맛은 익숙하다. 그런데 식감은 낯설다.</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-2">
+                <p>젤리를 냉동실에 넣고 얼린 뒤 먹는 방식이다. 
+                  여기에 사이다 같은 탄산음료에 젤리를 담가 두었다가 얼리는 방법도 함께 유행했다. 
+                  방법은 단순하지만 결과는 꽤 다르다.<br>
+
+말랑하고 쫀득하던 젤리는 얼어붙으며 단단해진다. 첫 입에는 파삭하게 부서지고, 
+입안에서 녹으면서 다시 쫀득한 식감이 살아난다. 탄산음료에 담근 경우에는 
+젤리 표면에 탄산의 향과 단맛이 더해져 익숙한 젤리가 다른 간식처럼 느껴진다.<br>
+
+SNS에서는 얼리는 시간, 사용하는 젤리 종류, 어떤 음료에 담그는지에 따라 식감이 
+어떻게 달라지는지 비교하는 영상이 빠르게 확산됐다. 관련 영상은 며칠 만에 수십만 회의 조회수를 기록했다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="8">
+            <div class="right-content interaction-content">
+              <h2 class="content-title web-title">COME</h2>
+              <div class="content-body web-body">
+                <p>어떤 식감을 바꿔보고 싶나요?<br>새로운 텍스처 변주 디저트를 그려주세요.</p>
+              </div>
+
+              <div class="draw-board">
+                <img src="./image/texture/canvas.svg" alt="" class="draw-board-frame" aria-hidden="true" />
+                <canvas id="drawCanvas"></canvas>
+                <button id="undoDrawingBtn" class="draw-icon-btn" type="button" aria-label="되돌리기">
+                  <img src="./image/texture/back.svg" alt="" aria-hidden="true" />
+                </button>
+                <button id="submitDrawingBtn" class="draw-icon-btn draw-icon-btn--send" type="button" aria-label="제출">
+                  <img src="./image/texture/send.svg" alt="" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/texture.js"></script>
+</body>
+</html>

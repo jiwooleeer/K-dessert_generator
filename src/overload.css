@@ -1,0 +1,1109 @@
+/* =============================================================
+   K-DESSERT GENERATER — overload zine.css
+
+   [1] CSS Variables
+   [2] Reset & Base
+   [3] Font System
+   [4] Texture Overlay
+   [5] Main Layout
+   [6] Left Panel / Slides
+   [7] Main Graphic Animation
+   [8] Slice Interaction Page
+   [9] Drag Bar
+   [10] Right Panel / Slides
+   [11] Right Nav / Footer
+   [12] Drawing + Physics Page
+   [13] OTHER Hover Text
+   [14] Responsive
+   ============================================================= */
+
+
+/* =============================================================
+   [1] CSS Variables
+   - 색상과 페이지 여백을 바꾸고 싶으면 여기부터 수정하세요.
+   ============================================================= */
+:root {
+  --web-primary:    #f26b3a;
+  --web-secondary:  #f9a050;
+  --web-accent:     #fccf8a;
+  --web-background: #fdf8f3;
+  --web-surface:    #f5ede0;
+  --web-text:       #1a1410;
+  --white:          #ffffff;
+
+  --overload-100: #ff55aa;
+  --overload-200: #ff93c9;
+  --overload-300: #ffc6e3;
+
+  --menu-100: #2aadaa;
+  --menu-200: #70ceca;
+  --menu-300: #baeae8;
+
+  --page-v: 20px;
+  --page-h: 40px;
+  --drag-width: 35px;
+  --slide-duration: 0.6s;
+}
+
+
+/* =============================================================
+   [2] Reset & Base
+   - body overflow는 슬라이드 이동을 위해 hidden 유지.
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--web-background);
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--web-text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+
+/* =============================================================
+   [3] Font System
+   - 본문 폰트/크기를 바꾸려면 .web-body, 제목은 .web-title.
+   ============================================================= */
+.neutronic { font-family: neutronic-hangeul, sans-serif; font-style: normal; }
+.jost { font-family: "Jost", sans-serif; font-optical-sizing: auto; font-style: normal; }
+
+.web-body {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.web-title {
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.footnote-group {
+  position: absolute;
+  left: var(--page-h);
+  right: var(--page-h);
+  bottom: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  margin-top: 0;
+}
+
+.footnote {
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: var(--menu-100);
+}
+.footnote-number {
+  color: var(--menu-100);
+  font-weight: 500;
+}
+
+.inline-link {
+text-decoration: underline;
+  transition: opacity 0.2s ease;
+  color: var(--menu-100);
+}
+
+.inline-link:hover {
+  opacity: 0.6;
+}
+
+.highlight-text {
+  background: linear-gradient(
+    transparent 65%,
+   var(--menu-300) 55%
+  );
+  padding: 0 2px;
+}
+
+/* =============================================================
+   [4] Texture Overlay
+   - 전체 질감 레이어. 인터랙션 방해 방지를 위해 pointer-events 없음.
+   ============================================================= */
+#texturing {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  mix-blend-mode: color-burn;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.texturing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* =============================================================
+   [5] Main Layout
+   - INTRO 상태(.is-intro)에서는 오른쪽 패널과 드래그바를 숨깁니다.
+   ============================================================= */
+.page-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overload-100);
+}
+
+.page-wrapper.is-intro .left-panel {
+  flex: 1 1 100%;
+}
+
+.page-wrapper.is-intro .right-panel,
+.page-wrapper.is-intro .drag-bar {
+  width: 0;
+  flex-basis: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+/* =============================================================
+   [6] Left Panel / Slides
+   - left-slide 개수가 실제 페이지 개수입니다.
+   - 이미지별 크기는 HTML inline style의 transform: scale()에서 조절하세요.
+   ============================================================= */
+.left-panel {
+  flex: 64;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--overload-100);
+  overflow: hidden;
+  position: relative;
+  transition: flex-basis var(--slide-duration) ease, flex-grow var(--slide-duration) ease;
+}
+
+.left-header {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  padding: var(--page-v) var(--page-h) 0;
+  background-color: var(--overload-100);
+}
+
+.left-title {
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: 80px;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--overload-300);
+}
+
+.left-viewport {
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.left-track {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--slide-duration) cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.left-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px var(--page-h) var(--page-v);
+  overflow: hidden;
+  position: relative;
+}
+
+/* PAGE 0. INTRO 전용 이미지 */
+.left-slide--intro {
+  padding: 0 var(--page-h) var(--page-v);
+}
+
+.intro-main-img {
+  width: min(68vw, 760px);
+  max-height: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* 일반 왼쪽 이미지. max 크기는 공통 틀이고, 실제 scale은 HTML inline style에서 조절합니다. */
+.graphic-img {
+  max-width: 75%;
+  max-height: 75%;
+  object-fit: contain;
+}
+
+.cream-burst-img {
+  filter: saturate(1.08);
+}
+
+/* PAGE 7: 자른 직후 이미지가 페이지 진입 순간 아주 살짝 흔들립니다. */
+.cut-result-img {
+  transform-origin: center center;
+}
+
+.page-wrapper[data-page="7"] .cut-result-img {
+  animation: cutResultWobble 0.78s cubic-bezier(0.18, 0.9, 0.28, 1) both;
+}
+
+@keyframes cutResultWobble {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.9);
+  }
+
+  24% {
+    transform: translateY(-5px) rotate(-1.2deg) scale(0.915);
+  }
+
+  48% {
+    transform: translateY(3px) rotate(0.9deg) scale(0.895);
+  }
+
+  72% {
+    transform: translateY(-1px) rotate(-0.35deg) scale(0.904);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg) scale(0.9);
+  }
+}
+
+/* PAGE 9. OTHER 여러 이미지 배치 */
+.left-slide--multi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  align-items: center;
+  justify-items: center;
+  padding: 34px var(--page-h) var(--page-v);
+}
+
+/* =============================================================
+   [7] Intro Pop Animation
+   - PAGE 0 전용
+   - 기존 정렬 유지
+   - 꼬끄는 회전 없이 직선으로 닫힘
+   - 필링은 압축을 버티다가 양옆으로 팡 튀고 Matter.js로 전환
+   ============================================================= */
+
+.intro-pop-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Matter.js canvas: 화면 밖으로 튀는 공이 잘리지 않도록 크게 잡음 */
+#introPhysicsCanvas {
+  position: absolute;
+  inset: -22%;
+  width: 144%;
+  height: 144%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 기본 오브젝트 */
+.intro-shell,
+.intro-filling {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* 꼬끄 */
+.intro-shell {
+  z-index: 3;
+}
+
+/* 필링 */
+.intro-filling {
+  z-index: 4;
+}
+
+/* 초기 정렬: 기존 mg-piece 기준 유지 */
+.intro-shell--top {
+  transform: translate(-50%, -170%) scale(0.8);
+}
+
+.intro-shell--bottom {
+  transform: translate(-50%, 90%) scale(0.8);
+}
+
+.intro-filling--left {
+  transform: translate(-80%, -45%) scale(0.8);
+}
+
+.intro-filling--right {
+  transform: translate(-20%, -45%) scale(0.8);
+}
+
+.intro-filling--top {
+  transform: translate(-50%, -75%) scale(0.8);
+}
+
+.intro-filling--bottom {
+  transform: translate(-50%, -15%) scale(0.8);
+}
+
+/* 애니메이션 실행 */
+.intro-pop-scene.is-animating .intro-shell--top {
+  animation: introShellTopPress 1.35s cubic-bezier(0.32, 0.72, 0.18, 1) 1s forwards;
+}
+
+.intro-pop-scene.is-animating .intro-shell--bottom {
+  animation: introShellBottomPress 1.35s cubic-bezier(0.32, 0.72, 0.18, 1) 1s forwards;
+}
+
+.intro-pop-scene.is-animating .intro-filling {
+  animation-duration: 0.68s;
+  animation-delay: 1.45s;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.18, 1.1, 0.25, 1);
+}
+
+.intro-pop-scene.is-animating .intro-filling--left {
+  animation-name: introFillingLeft;
+}
+
+.intro-pop-scene.is-animating .intro-filling--right {
+  animation-name: introFillingRight;
+}
+
+.intro-pop-scene.is-animating .intro-filling--top {
+  animation-name: introFillingTop;
+}
+
+.intro-pop-scene.is-animating .intro-filling--bottom {
+  animation-name: introFillingBottom;
+}
+
+/* Matter.js 공 생성 후 원본 필링 숨김 */
+.intro-pop-scene.is-physics-started .intro-filling {
+  opacity: 0;
+}
+
+/* 꼬끄: 직선으로 닫히고 눌리는 정도만 변화 */
+@keyframes introShellTopPress {
+  0% {
+    transform: translate(-50%, -170%) scaleX(0.8) scaleY(0.8);
+  }
+
+  60% {
+    transform: translate(-50%, -112%) scaleX(0.95) scaleY(0.68);
+  }
+
+  100% {
+    transform: translate(-50%, -100%) scaleX(1) scaleY(0.78);
+  }
+}
+
+@keyframes introShellBottomPress {
+  0% {
+    transform: translate(-50%, 90%) scaleX(0.8) scaleY(0.8);
+  }
+
+  60% {
+    transform: translate(-50%, 2%) scaleX(0.95) scaleY(0.68);
+  }
+
+  100% {
+    transform: translate(-50%, -22.5%) scaleX(1) scaleY(0.78);
+  }
+}
+
+@keyframes introFillingLeft {
+  0% {
+    transform: translate(-80%, -45%) scale(0.8);
+  }
+
+  35% {
+    transform: translate(-81%, -45%) scaleX(1.14) scaleY(0.58);
+  }
+
+  60% {
+    transform: translate(-82%, -45%) scaleX(1.34) scaleY(0.38);
+  }
+
+  100% {
+    transform: translate(-158%, -48%) scale(0.8);
+  }
+}
+
+@keyframes introFillingRight {
+  0% {
+    transform: translate(-20%, -45%) scale(0.8);
+  }
+
+  35% {
+    transform: translate(-19%, -45%) scaleX(1.14) scaleY(0.58);
+  }
+
+  60% {
+    transform: translate(-18%, -45%) scaleX(1.34) scaleY(0.38);
+  }
+
+  100% {
+    transform: translate(58%, -48%) scale(0.8);
+  }
+}
+
+@keyframes introFillingTop {
+  0% {
+    transform: translate(-50%, -75%) scale(0.8);
+  }
+
+  35% {
+    transform: translate(-50%, -70%) scaleX(1.12) scaleY(0.58);
+  }
+
+  60% {
+    transform: translate(-50%, -64%) scaleX(1.3) scaleY(0.38);
+  }
+
+  100% {
+    transform: translate(-122%, -82%) scale(0.8);
+  }
+}
+
+@keyframes introFillingBottom {
+  0% {
+    transform: translate(-50%, -15%) scale(0.8);
+  }
+
+  35% {
+    transform: translate(-50%, -20%) scaleX(1.12) scaleY(0.58);
+  }
+
+  60% {
+    transform: translate(-50%, -26%) scaleX(1.3) scaleY(0.38);
+  }
+
+  100% {
+    transform: translate(22%, -8%) scale(0.8);
+  }
+}
+/* PAGE 1 정지 png */
+.intro-static-img {
+  width: min(68vw, 760px);
+  max-height: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+/* =============================================================
+   [8] Slice Interaction Page
+   - PAGE 6 전용. 점선 근처를 누르고 아래로 드래그하면 JS가 성공 처리합니다.
+   ============================================================= */
+.left-slide--slice {
+  touch-action: none;
+}
+
+.slice-zone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.slice-zone.is-dragging {
+  cursor: grabbing;
+}
+
+.slice-img {
+  max-width: 75%;
+  max-height: 75%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.36s ease;
+}
+
+.slice-result-img {
+  position: absolute;
+  max-width: 75%;
+  max-height: 75%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.36s ease;
+}
+
+.slice-zone.is-complete .slice-img {
+  opacity: 0;
+}
+
+.slice-zone.is-complete .slice-result-img {
+  opacity: 1;
+  animation: sliceResultPop 0.42s cubic-bezier(0.18, 0.9, 0.28, 1) both;
+}
+
+.slice-guide,
+.slice-progress {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.slice-guide {
+  height: 84%;
+  width: 18px;
+  opacity: 0;
+  border-left: none;
+}
+
+.slice-guide::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(253, 248, 243, 1) 0 7px,
+    transparent 7px 15px
+  );
+
+}
+
+.slice-zone.is-guide-active .slice-guide {
+  opacity: 1;
+}
+
+.slice-zone.is-guide-active .slice-guide::before {
+  animation: sliceDashedDrawLoop 1.8s ease-in-out infinite;
+}
+
+.slice-zone.is-complete .slice-guide,
+.slice-zone.is-complete .slice-progress {
+  opacity: 0;
+}
+
+.slice-zone.is-complete .slice-guide::before {
+  animation: none;
+}
+
+/* 드래그 시작하면 유도 점선 숨김 */
+.slice-zone.is-dragging .slice-guide {
+  opacity: 0;
+}
+
+/* 사용자가 긋는 실선 */
+.slice-progress {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 5px solid rgba(253, 248, 243, 1);
+  opacity: 0;
+  pointer-events: none;
+
+}
+
+.slice-zone.is-dragging .slice-progress {
+  opacity: 1;
+}
+
+@keyframes sliceDashedDrawLoop {
+  0% {
+    transform: translateX(-50%) scaleY(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  78% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+
+  86% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(-50%) scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes sliceResultPop {
+  0% {
+    transform: scale(0.88);
+  }
+
+  58% {
+    transform: scale(0.93);
+  }
+
+  100% {
+    transform: scale(0.9);
+  }
+}
+
+
+/* =============================================================
+   [9] Drag Bar
+   - PAGE 6에서 다음 페이지로 드래그 이동은 JS가 막고, 이전 이동은 허용합니다.
+   ============================================================= */
+.drag-bar {
+  width: var(--drag-width);
+  flex-shrink: 0;
+  background-color: var(--overload-300);
+  position: relative;
+  z-index: 10;
+  cursor: ns-resize;
+  user-select: none;
+  transition: opacity var(--slide-duration) ease, width var(--slide-duration) ease;
+}
+
+.drag-icon {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 35px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  transition: top var(--slide-duration) cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+
+/* =============================================================
+   [10] Right Panel / Slides
+   - PAGE 0 빈 슬라이드를 포함해서 왼쪽과 오른쪽 인덱스를 1:1로 유지합니다.
+   ============================================================= */
+.right-panel {
+  flex: 33;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--web-background);
+  overflow: hidden;
+  transition: flex-basis var(--slide-duration) ease, flex-grow var(--slide-duration) ease, opacity var(--slide-duration) ease;
+}
+
+.right-viewport {
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.right-track {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--slide-duration) cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.right-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.right-slide > .right-content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.right-content {
+  position: relative;
+  padding: 60px var(--page-h) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+    padding-bottom: 140px;
+}
+
+.right-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* 소제목이 없는 페이지: h2가 빠진 만큼 본문이 바로 제목 자리에서 시작합니다. */
+.right-content--no-title {
+  gap: 0;
+}
+
+.content-title {
+  color: var(--web-text);
+}
+
+/* PAGE 9 OTHER: 기본 OTHER는 .web-title 그대로, 한글 디저트명일 때만 본문 폰트로 전환합니다. */
+.other-title.is-korean-title {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--web-text);
+}
+
+
+/* =============================================================
+   [11] Right Nav / Footer
+   ============================================================= */
+.right-nav {
+  height: 70px;
+  flex-shrink: 0;
+  padding: var(--page-v);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: var(--menu-100);
+}
+
+.nav-btn-img {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transform: scale(0.9);
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn-img:hover { opacity: 0.8; transform: scale(1.04); }
+.nav-btn-img:active { transform: scale(0.97); }
+
+.nav-btn-img__img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.right-footer {
+  flex-shrink: 0;
+  padding: var(--page-v) var(--page-h);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.coffee-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+
+/* =============================================================
+   [12] Drawing + Physics Page
+   - PAGE 10 전용. 왼쪽 physicsCanvas는 Matter.js 렌더 타깃입니다.
+   ============================================================= */
+.left-slide--interaction {
+  display: block;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+#physicsCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.interaction-content {
+  padding-top: 34px;
+  gap: 14px;
+}
+
+.draw-board {
+  position: relative;
+  margin-top: 10px;
+  width: min(100%, 520px);
+  max-height: min(58vh, 520px);
+  aspect-ratio: 1 / 1;
+  align-self: center;
+}
+
+.draw-board-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#drawCanvas {
+  position: absolute;
+  left: 5.4%;
+  top: 5.4%;
+  width: 89.2%;
+  height: 89.2%;
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 2;
+}
+
+.draw-icon-btn {
+  position: absolute;
+  left: 7.8%;
+  bottom: 7.4%;
+  width: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.draw-icon-btn--send {
+  left: auto;
+  right: 7.8%;
+  width: 30px;
+}
+
+.draw-icon-btn img,
+.draw-icon-btn--send img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.draw-icon-btn:hover {
+  opacity: 0.75;
+}
+
+/* =============================================================
+   [13] OTHER Hover Text
+   - PAGE 9 이미지 hover/focus 시 오른쪽 텍스트를 교체합니다.
+   ============================================================= */
+.other-dessert-img {
+  cursor: pointer;
+  transform-origin: center center;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+
+.other-dessert-img:focus {
+  outline: 2px solid var(--web-background);
+  outline-offset: 6px;
+}
+
+.other-dessert-list:hover .other-dessert-img {
+  opacity: 0.35;
+}
+
+.other-dessert-list .other-dessert-img:hover,
+.other-dessert-list .other-dessert-img:focus {
+  opacity: 1;
+}
+
+.other-text {
+  display: none;
+}
+
+.other-text.is-active {
+  display: flex;
+}
+
+.other-default {
+  display: flex;
+}
+
+.other-default.is-hidden {
+  display: none;
+}
+
+
+/* =============================================================
+   [14] Responsive
+   - 모바일에서도 슬라이드 인덱스는 동일합니다.
+   ============================================================= */
+@media (max-width: 768px) {
+  :root {
+    --page-h: 20px;
+    --page-v: 16px;
+  }
+
+  .page-wrapper {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    flex: none;
+    height: 60vh;
+  }
+
+  .page-wrapper.is-intro .left-panel {
+    height: 100vh;
+  }
+
+  .left-title {
+    font-size: 48px;
+  }
+
+  .intro-main-img {
+    width: min(86vw, 520px);
+  }
+
+  .graphic-img {
+    max-width: 86%;
+    max-height: 82%;
+  }
+
+  .left-slide--multi {
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+    gap: 8px;
+  }
+
+  .drag-bar {
+    width: 100%;
+    height: var(--drag-width);
+    cursor: ew-resize;
+  }
+
+  .drag-icon {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+  }
+
+  .right-panel {
+    flex: none;
+    height: 40vh;
+  }
+
+  .right-content {
+    padding-top: 32px;
+    gap: 18px;
+  }
+
+  .nav-btn-img__img {
+    height: 28px;
+  }
+
+  .coffee-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .content-title {
+    font-size: 22px;
+  }
+
+  .content-body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .draw-board {
+    max-height: 180px;
+  }
+}
+
+
+/* [Cursor System] overload cursors with fallbacks */
+:root {
+  --cursor-default-green: url("../image/overload/cursor.svg") 16 16, auto;
+  --cursor-pointer-green: url("../image/overload/pointer.svg") 8 4, pointer;
+  --cursor-pen-green: url("../image/overload/pen.svg") 5 27, crosshair;
+  --cursor-knife-green: url("../image/overload/knife.svg") 6 26, crosshair;
+}
+
+body {
+  cursor: var(--cursor-default-green);
+}
+
+a,
+button,
+.header-coffee,
+.nav-btn-img,
+.drag-bar,
+.language-toggle,
+.slice-zone,
+.other-dessert-img,
+.draw-submit,
+.draw-reset {
+  cursor: var(--cursor-pointer-green);
+}
+
+.slice-zone,
+.slice-zone.is-dragging {
+  cursor: var(--cursor-knife-green);
+}
+
+#drawCanvas {
+  cursor: var(--cursor-pen-green);
+}

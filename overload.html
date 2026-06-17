@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OVERLOAD — K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/overload.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <!-- Typekit: neutronic-hangeul 사용. 폰트 키를 바꾸려면 kitId만 수정하세요. -->
+  <script>
+    (function(d) {
+      var config = { kitId: 'alq7npj', scriptTimeout: 3000, async: true },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+
+  <!-- Jost: OVERLOAD 타이틀과 영문 섹션명에 사용합니다. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- 전체 종이 질감. 클릭/드래그를 막지 않도록 pointer-events: none 처리되어 있습니다. -->
+  <div id="texturing">
+    <img src="./image/mainpage/texturing.png" alt="" class="texturing-img" />
+  </div>
+
+  <!--
+    슬라이드 인덱스 안내
+    0 INTRO
+    1 WHAT IT IS
+    2 WHAT HAPPEN 1
+    3 WHAT HAPPEN 2
+    4 WHAT HAPPEN 3
+    5 WHY 1
+    6 WHY 2 / 반갈 인터랙션 잠금
+    7 WHY 3 / 크림 터짐
+    8 OTHER
+    9 COME
+  -->
+  <div class="page-wrapper is-intro">
+
+    <!-- =============================================================
+      LEFT PANEL
+      - 왼쪽 슬라이드가 실제 페이지 수 기준입니다.
+      - 이미지별 크기 조절은 요청대로 HTML inline style의 transform: scale()에서 합니다.
+      ============================================================= -->
+    <section class="left-panel" aria-label="OVERLOAD 이미지 패널">
+      <div class="left-header">
+        <h1 class="left-title jost">OVERLOAD</h1>
+      </div>
+
+      <div class="left-viewport">
+        <div class="left-track">
+
+
+<!-- PAGE 0. INTRO -->
+<div class="left-slide left-slide--intro" data-page="0">
+  <img src="./image/overload/mg-overload.png" alt="" class="intro-static-img" />
+</div>
+
+
+<!-- PAGE 1. WHAT IT IS -->
+<div class="left-slide" data-page="1">
+  <img
+    src="./image/overload/mg-overload.png"
+    alt=""
+    class="intro-static-img"
+  />
+</div>
+
+          <!-- PAGE 2. WHAT HAPPEN 1: 기본 마카롱 이미지. -->
+          <div class="left-slide" data-page="2">
+            <img src="./image/overload/grim1-overload.svg" alt="기본 마카롱" class="graphic-img" style="transform: scale(0.87);" />
+          </div>
+
+          <!-- PAGE 3. WHAT HAPPEN 2: 필링이 두꺼워진 마카롱 이미지. -->
+          <div class="left-slide" data-page="3">
+            <img src="./image/overload/grim2-overload.svg" alt="필링이 두꺼워진 마카롱" class="graphic-img" style="transform: scale(0.75);" />
+          </div>
+
+          <!-- PAGE 4. WHAT HAPPEN 3: 과적재된 뚱카롱 이미지. -->
+          <div class="left-slide" data-page="4">
+            <img src="./image/overload/grim3-overload.svg" alt="과적재된 뚱카롱" class="graphic-img"  />
+          </div>
+
+          <!-- PAGE 5. WHY 1: 과일이 잔뜩 들어간 디저트 이미지. -->
+          <div class="left-slide" data-page="5">
+            <img src="./image/overload/grim4-overload.svg" alt="과일이 많이 들어간 디저트" class="graphic-img" style="transform: scale(0.90);" />
+          </div>
+
+          <!--
+            PAGE 6. WHY 2 / 반갈 인터랙션 잠금 페이지
+            - slice-zone이 실제 드래그 감지 영역입니다.
+            - 이미지 위 점선은 CSS animation으로 내려오듯 등장합니다.
+          -->
+          <div class="left-slide left-slide--slice" data-page="6">
+            <div class="slice-zone" aria-label="디저트 반갈 인터랙션">
+              <img src="./image/overload/grim4-overload.svg" alt="반갈 전 디저트" class="graphic-img slice-img" style="transform: scale(0.90);" />
+              <img src="./image/overload/grim5-overload.svg" alt="반으로 갈라진 디저트" class="graphic-img slice-result-img" style="transform: scale(0.9);" />
+              <div class="slice-guide" aria-hidden="true"></div>
+              <div class="slice-progress" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- PAGE 7. WHY 3: 크림 터짐. -->
+          <div class="left-slide" data-page="7">
+            <img src="./image/overload/grim6-overload.svg" alt="크림이 터지는 디저트" class="graphic-img cream-burst-img" style="transform: scale(0.95);" />
+          </div>
+
+          <!-- PAGE 8. OTHER: 6개 디저트 hover/focus 시 오른쪽 본문 변경. -->
+          <div class="left-slide left-slide--multi other-dessert-list" data-page="8">
+            <img src="./image/overload/grim7-1-overload.svg" alt="기타 과적재 디저트 1" class="graphic-img other-dessert-img" data-other="other-1" tabindex="0" style="transform: scale(0.9);" />
+            <img src="./image/overload/grim7-2-overload.svg" alt="기타 과적재 디저트 2" class="graphic-img other-dessert-img" data-other="other-2" tabindex="0" style="transform: scale(1);" />
+            <img src="./image/overload/grim7-3-overload.svg" alt="기타 과적재 디저트 3" class="graphic-img other-dessert-img" data-other="other-3" tabindex="0" style="transform: scale(1.2);" />
+            <img src="./image/overload/grim7-4-overload.svg" alt="기타 과적재 디저트 4" class="graphic-img other-dessert-img" data-other="other-4" tabindex="0" style="transform: scale(1);" />
+            <img src="./image/overload/grim7-5-overload.svg" alt="기타 과적재 디저트 5" class="graphic-img other-dessert-img" data-other="other-5" tabindex="0" style="transform: scale(1.15);" />
+            <img src="./image/overload/grim7-6-overload.svg" alt="기타 과적재 디저트 6" class="graphic-img other-dessert-img" data-other="other-6" tabindex="0" style="transform: scale(1.1);" />
+          </div>
+
+          <!-- PAGE 9. COME: 사용자가 제출한 그림이 이 canvas 위로 떨어집니다. -->
+          <div class="left-slide left-slide--interaction" data-page="9">
+            <canvas id="physicsCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 가운데 드래그 바. INTRO에서는 JS/CSS가 숨깁니다. -->
+    <div class="drag-bar" aria-label="페이지 드래그 이동">
+      <img src="./image/overload/drag-overload.png" alt="" class="drag-icon" />
+    </div>
+
+    <!-- =============================================================
+      RIGHT PANEL
+      - 오른쪽 트랙도 왼쪽과 같은 0~9 인덱스를 가집니다.
+      - PAGE 0에는 빈 right-slide를 넣어 인덱스를 맞춥니다.
+      - 실제 INTRO에서 오른쪽 패널은 .is-intro 상태로 숨깁니다.
+      ============================================================= -->
+    <aside class="right-panel" aria-label="OVERLOAD 텍스트 패널">
+      <nav class="right-nav">
+        <a href="#" class="nav-btn-img" aria-label="언어 선택">
+          <img src="./image/overload/bt-language.svg" alt="KR" class="nav-btn-img__img" />
+        </a>
+        <a href="./index.html" class="nav-btn-img" aria-label="홈으로">
+          <img src="./image/overload/bt-home.svg" alt="home" class="nav-btn-img__img" />
+        </a>
+      </nav>
+
+      <div class="right-viewport">
+        <div class="right-track">
+
+          <!-- PAGE 0. INTRO: 인덱스 정렬용 빈 슬라이드. 화면에서는 오른쪽 패널 자체가 숨겨집니다. -->
+          <div class="right-slide right-slide--blank" data-page="0" aria-hidden="true"></div>
+
+          <!-- PAGE 1. WHAT IT IS -->
+          <div class="right-slide" data-page="1">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT IT IS</h2>
+              <div class="content-body web-body">
+                <p>과과적재는 기존 디저트의 속을 파내거나 갈라서 크림, 과일, 팥 등을 원본보다 훨씬 많이 채워 넣는 방식이다. 
+                  속재료가 본체보다 많아지고, 자르면 흘러내리고, 한 입에 들어가지 않는다. 이 디저트들은 맛보다 먼저 양으로 자신을 설명한다.<br>
+<span class="highlight-text">뚱-, 왕-, 대왕-, 폭탄-</span> 이름 앞에 붙는 수식어들은 대부분 얼마나 많이 들어갔는지를 말한다.</p>
+              </div>
+            </div>
+          </div>
+
+
+<!-- PAGE 2. WHAT HAPPEN 1 -->
+<div class="right-slide" data-page="2">
+  <div class="right-content">
+    <h2 class="content-title web-title">WHAT HAPPENED</h2>
+
+    <div class="content-body web-body">
+    <p>
+  프랑스에서 마카롱은 코크와 필링의 비율이 1:1:1에 가깝다. 
+  한 입에 들어가는 크기여야 하고, 필링이 과하면 안 된다. <br><br> 
+  
+
+  피에르 에르메<span class="footnote-number">*</span>는 
+  매 시즌 새로운 마카롱 컬렉션을 발표하고,
+
+  라뒤레<span class="footnote-number">**</span>는 
+  1862년부터 그 형식을 지켜왔다.
+
+  <span class="highlight-text">절제가 이 디저트의 원래 규칙이다.</span>
+</p>
+
+      <div class="footnote-group">
+        <p class="footnote">
+          * 프랑스의 파티시에. '마카롱의 피카소'라 불리며<br>  
+          매 시즌 새로운 마카롱 컬렉션을 발표하는 방식으로<br> 
+          마카롱을 예술의 영역으로 끌어올린 인물이다.
+        </p>
+
+        <p class="footnote">
+          ** 1862년 파리에서 문을 연 프랑스의 고급 제과점.<br> 
+          현대적인 형태의 마카롱 파리지앵을 처음 만든 곳으로 알려져 있다.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3. WHAT HAPPEN 2 -->
+<div class="right-slide" data-page="3">
+  <div class="right-content right-content--no-title">
+    <div class="content-body web-body">
+      <p>
+        한국에서 그 비율은 완전히 달라졌다. <br> 
+        <span class="highlight-text">필링은 코크 두께의 3~4배까지 두꺼워졌고,</span> 위에는 통딸기와 쿠키, 금박까지 올라갔다. 
+        이름은 뚱카롱이 됐다.
+
+        <a
+          href="https://www.youtube.com/watch?v=t1e6ih41Nok"
+          target="_blank"
+          class="inline-link"
+        >
+          라뒤레에서 수십 년을 일한 프랑스인 제과장도
+          이런 형태는 처음이라고 했다.
+        </a>
+
+        세계 어디에서도 찾아보기 어려운 형태였다.
+      </p>
+
+      <div class="footnote-group">
+        <p class="footnote">
+          Youtube, 〈프랑스 파티시에는 '뚱카롱'을 사먹을까 — 반응 영상〉, 2019.05.03.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+          <!-- PAGE 4. WHAT HAPPEN 3 -->
+          <div class="right-slide" data-page="4">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>피에르 에르메가 2년 만에, Ladurée가 5년 만에 한국 사업을 접는 동안, 
+                  뚱카롱은 인스타그램을 통해 골목 곳곳으로 퍼졌다. 한 달에 두 번만 온라인 주문을 받는 마카롱 전문점이 생겼고, 
+                  10만 원어치씩 택배로 받아 냉장고에 넣어두고 먹는 소비 방식도 자연스러워졌다. 
+                   사회면에서 다뤄질 정도의 현상이 됐고,</a>
+                   서울 골목 디저트 가게에는 오전 6시부터 줄이 생겼다. 
+                  뚱카롱을 계기로 과적재는 하나의 공식이 됐다.</p> 
+                  <div class="footnote-group">
+        <p class="footnote">
+          송윤경, 〈마카롱은 왜 한국에서 '뚱카롱'이 됐을까〉, 경향신문, 2019.05.04.
+        </p>
+      </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 5. WHY 1 -->
+          <div class="right-slide" data-page="5">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHY</h2>
+              <div class="content-body web-body">
+                <p>뚱카롱이 유행하던 시기는 집값, 취업, 물가가 동시에 오르던 때였다. 
+                  큰 소비는 어려워졌고 사람들은 작은 소비의 만족감에 더 민감해졌다. 
+                  디저트는 부담 없이 누릴 수 있는 몇 안 되는 사치가 됐다. 
+                  그런데 그 작은 사치에서도 손해를 보고 싶지는 않다. 
+                  <span class="highlight-text">3,000원짜리 마카롱 하나를 사더라도 돈이 아깝지 않으려면 크림이 넘쳐야 한다.</span> 
+                  뚱카롱의 과한 필링은 그 심리를 가장 직관적으로 보여주는 형태였다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 6. WHY 2 / 반갈 인터랙션 잠금 -->
+          <div class="right-slide" data-page="6">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>중요한 건 그 넘치는 순간이 사진으로 남는다는 점이다. 
+                  <span class="highlight-text">뚱카롱을 반으로 가르면 크림이 터져 나온다.</span>
+필링이 많아야 찍을 장면이 생기고, 기록되어야 소비 경험도 완성된다. </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 7. WHY 3 -->
+          <div class="right-slide" data-page="7">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>한국에서 디저트를 사는 행위는 먹는 것으로 끝나지 않는다. 
+                  디저트의 구조 자체가 그 방향으로 설계되기 시작한 것은 자연스러운 결과였다. 
+
+결국 과적재는 불황기 한국인이 디저트에 요구하는 두 가지를 동시에 충족한다. 
+<span class="highlight-text">적은 돈으로 충분히 받았다는 감각, 그리고 그것을 증명할 수 있는 장면.</span> 
+뚱카롱 이후 등장한 K디저트들이 비슷한 방향으로 흘러가는 건 우연이 아니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 8. OTHER: hover/focus 대상에 따라 아래 .other-text가 바뀝니다. -->
+          <div class="right-slide" data-page="8">
+            <div class="right-content other-content">
+              <!-- PAGE 8: JS가 hover/focus 대상에 맞춰 제목과 본문을 함께 교체합니다. -->
+              <h2 class="content-title web-title other-title">OTHER</h2>
+
+              <div class="content-body web-body other-default">
+                <p>왼쪽의 디저트에 커서를 올려보세요!</p>
+              </div>
+
+              <div class="content-body web-body other-text" data-other-text="other-1">
+                <p>초콜릿 시트 사이에 딸기가 4단으로 들어간다. 
+                  무게는 2.3kg. 케이크보다 딸기가 더 많다. 
+                  “과대광고가 아니라 과소광고”라는 말이 돌았다. 
+                  광고 사진보다 실물이 더 푸짐했기 때문이다. 
+                  기대보다 더 많이 들어 있는 것. 그게 한국 소비자가 열광하는 지점이다. 
+                  영하의 날씨에 800명이 줄을 섰고, 중고거래 시장에서는 웃돈이 붙어 거래되기도 했다.</p>
+                  <div class="footnote-group">
+        <p class="footnote">
+          《성심당 딸기시루, 왜 이렇게 인기인가》, 조선일보, 2023.01.
+        </p>
+      </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-2">
+                <p>요거트 아이스크림 위에 생과일, 벌집꿀, 그래놀라, 초코팝팝 같은 토핑을 쌓아 올리는 방식이다. 
+                  2024년 여름 인스타그램과 틱톡을 타고 유행하기 시작했고, 매장 수는 680개를 넘겼다. 
+                  탕후루의 빈자리를 채운 디저트라는 말도 나왔다.<br><br>
+
+요아정이 과적재인 이유는 단순히 토핑의 양 때문만은 아니다. 
+인기 있는 조합을 공유하고, 남의 조합을 따라 해보고, 
+자신만의 조합을 SNS에 올리는 과정 자체가 소비 경험의 핵심이 된다. 
+찍히기 위해 토핑을 쌓는다는 점에서 뚱카롱의 반갈샷과 같은 논리로 작동한다.</p>
+                  <div class="footnote-group">
+        <p class="footnote">
+          AI타임스, 〈MZ들의 대세, 요거트 아이스크림〉, 2024.07.13.
+        </p>
+      </div>
+              </div>
+
+              <div class="content-body web-body other-text" data-other-text="other-3">
+                <p>일반 카스텔라의 5~10배 크기. 길거리에서 막 구워내는 퍼포먼스. 
+                  2016년 전국에 매장이 생겼고, 한국식 ‘푸짐함’의 논리를 가장 단순하게 밀어붙인 형태였다. 
+                  그런데 식용유 논란이 터졌다. 카스텔라처럼 보이는 것이 실제 반죽이 아니라는 의혹이었고, 
+                  언론 보도가 이어지자 유행은 순식간에 꺾였다. 한국 소비자는 푸짐함을 원하지만, 속임수에는 민감하다.</p>
+                  <div class="footnote-group">
+        <p class="footnote">
+          MBC 뉴스데스크, 〈대왕카스텔라 식용유 논란〉, 2016.10.
+        </p>
+      </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-4">
+                <p>소보로빵 두 개를 위아래로 겹치고 사이에 팥앙금, 크림, 잼, 밤, 견과류를 넣었다. 이름은 크기에서 왔다. 
+                  1970~80년대부터 동네 빵집에서 팔리던 빵으로, 여러 종류를 한꺼번에 먹을 수 있다는 것, 
+                  그리고 그 양이 압도적이라는 것이 인기 이유였다. 뚱카롱이 등장하기 훨씬 전부터 한국의 동네 빵집에는 이미 과적재가 있었다. 
+                  뚱카롱은 그것을 세련되게 재발명했을 뿐이다.</p>
+                  <div class="footnote-group">
+        <p class="footnote">
+          SBS 스페셜, 〈The 빵〉.
+        </p>
+      </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-5">
+                <p>CU의 담당 MD는 전국 빵집을 돌아다니다 어떤 베이커리에도 크림빵은 있다는 사실을 발견했다. 
+                  그리고 ‘내용물은 무조건 빵빵해야 한다’고 생각했다. 편의점에 기대하는 것은 결국 가성비였고, 
+                  그것을 가장 직관적으로 보여주는 방법은 크림을 가득 채우는 것이었다. <br><br>
+                  크림 비중을 80%까지 끌어올린 연세우유 생크림빵은 2022년 1월 출시됐다. 빵을 가르면 부드러운 크림이 가득 밀려 나온다. 
+                  출시 첫해에만 1,900만 개가 팔렸고, 16개월 만에 누적 판매량 3,000만 개를 넘겼다. 이 인기는 편의점 업계 전체를 움직였다. 
+                  7-Eleven은 제주우유 생크림빵을, GS25는 브레디크 생크림빵을 내놓으며 편의점 크림빵 경쟁이 시작됐다.</p>
+                  <div class="footnote-group">
+        <p class="footnote">
+          아시아경제, 〈편의점 10곳 돌아도 못 샀다, 벌써 1억개 팔린 빵 정체〉, 2026.05.13.<br>
+          브런치, 〈연세우유크림빵을 만든 주니어 MD의 일잘러 되는 법〉, 2023.10.17.
+        </p>
+      </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-6">
+                <p>와플은 바삭하고 얇은 것이 원형이다. 한국에서는 두꺼워졌고, 
+                  그 위에 아이스크림, 과일, 시럽이 쌓인다. 토핑의 무게로 와플이 보이지 않을 때까지. 
+                  크로플이 등장하면서 이 경향은 더 강해졌는데, 크루아상 반죽을 와플 기계에 구운 크로플 위에도 생크림, 
+                  과일, 시럽이 올라간다. 와플은 과적재를 담는 플랫폼이 되었다.</p>
+                   <div class="footnote-group">
+        <p class="footnote">
+          〈크로플 트렌드 분석〉, 식품외식경제, 2021.
+        </p>
+      </div>
+              </div>
+            </div>
+          </div>
+
+          
+
+          <!-- PAGE 9. COME: 오른쪽 그림판. 제출하면 왼쪽 물리 canvas에 떨어집니다. -->
+          <div class="right-slide" data-page="9">
+            <div class="right-content interaction-content">
+              <h2 class="content-title web-title">COME</h2>
+              <div class="content-body web-body">
+                <p>어떤 디저트를 좋아하시나요?<br>
+그림을 그려 더 많은 과적재 디저트를 추천해주세요!</p>
+              </div>
+
+              <div class="draw-board">
+                <img src="./image/overload/canvas.svg" alt="" class="draw-board-frame" aria-hidden="true" />
+                <canvas id="drawCanvas"></canvas>
+                <button id="undoDrawingBtn" class="draw-icon-btn" type="button" aria-label="되돌리기">
+                  <img src="./image/overload/back.svg" alt="" aria-hidden="true" />
+                </button>
+                <button id="submitDrawingBtn" class="draw-icon-btn draw-icon-btn--send" type="button" aria-label="제출">
+                  <img src="./image/overload/send.svg" alt="" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+    </aside>
+  </div>
+
+  <script type="module" src="./src/zine.js"></script>
+</body>
+</html>

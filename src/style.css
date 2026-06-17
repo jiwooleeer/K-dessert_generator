@@ -1,0 +1,1095 @@
+/* =============================================================
+   K-DESSERT GENERATER — style.css
+   파일 구조 인덱스 (Cmd+F 로 검색하세요)
+
+   [1] CSS Variables (컬러 & 스페이싱)
+   [2] Reset & Base — body를 column flex로 구성
+   [3] Font Utility Classes
+   [4] Font System — Generator
+   [5] Font System — Webzine
+   [6] Layout — Header (커피 / 로고 / nav 한 줄 flex)
+   [7] Component — 커피 버튼
+   [8] Component — 로고 이미지 (뷰포트 정중앙)
+   [9] Component — 내비게이션 버튼 이미지
+   [10] Layout — Middle Section (Generate 버튼 영역)
+   [11] Component — Generate 버튼
+   [12] Layout — Category Footer
+   [13] Component — Category Item
+   ============================================================= */
+
+
+/* =============================================================
+   [1] CSS Variables — 컬러 & 스페이싱
+   ============================================================= */
+:root {
+  /* 웹 기본 컬러 */
+  --web-primary:    #f26b3a;
+  --web-secondary:  #f9a050;
+  --web-accent:     #fccf8a;
+  --web-background: #fdf8f3;
+  --web-surface:    #f5ede0;
+  --web-text:       #1a1410;
+
+  --white: #ffffff;
+
+  /* 과적재 (Overload) */
+  --overload-100: #ff55aa;
+  --overload-200: #ff93c9;
+  --overload-300: #ffc6e3;
+
+  /* 이종교배 (Hybrid) */
+  --hybrid-100: #8fbf3a;
+  --hybrid-200: #b8d97a;
+  --hybrid-300: #e0f0b8;
+
+  /* 텍스처변주 (Texture) */
+  --texture-100: #b07848;
+  --texture-200: #cfa07a;
+  --texture-300: #ecd8c0;
+
+  /* 식사메뉴 (Menu/Crossover) */
+  --menu-100: #2aadaa;
+  --menu-200: #70ceca;
+  --menu-300: #baeae8;
+
+  /* 기타 */
+  --text-sub: #aca9a8;
+
+  /* 페이지 마진 */
+  --page-v: 20px;   /* 상하 */
+  --page-h: 40px;   /* 좌우 */
+
+  /* Main page detail controls */
+  --main-header-top: 20px;
+  --main-header-x: 30px;
+  --main-coffee-size: 38px;
+  --main-folk-size: 25px;
+  --main-hero-logo-width: min(300px, 54vw);
+  --main-hero-logo-top: 20px;
+  --main-generate-offset: 72px;
+  --main-play-section-padding-top: 90px;
+  --main-play-size: 650px;
+  --main-play-gap: -20px;
+  --main-marquee-speed: 0.55;
+  --main-generate-top: 48%;
+  --main-generate-height: 60px;
+  --main-themed-generate-height: var(--main-generate-height);
+  --main-ticker-height: 50px;
+  --main-ticker-font-size: 17px;
+  --main-ticker-speed: 34s;
+  --main-playlist-size: 180px;
+  --main-playlist-start-x: 50px;
+  --main-playlist-start-y: 110px;
+  --main-playlist-speed-x: 0.46;
+  --main-playlist-speed-y: 0.34;
+  --main-playlist-spin-duration: 10s;
+}
+
+
+/* =============================================================
+   [2] Reset & Base
+   body = column flex → header / middle(flex:1) / footer 순서로 쌓임
+   화면 높이를 꽉 채우고 스크롤 없음
+   ============================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--white); /* 배경은 html에 */
+}
+
+body {
+  background: transparent; /* body는 투명하게 — 이게 핵심 */
+  color: var(--web-text);
+
+  /* 전체 레이아웃: 세로 flex */
+  display: flex;
+  flex-direction: column;
+
+  padding: var(--page-v) var(--page-h);
+}
+
+body:not(.generator-page) {
+  padding: 0;
+}
+
+body.home-page {
+  display: block;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* =============================================================
+   [3] Font Utility Classes
+   ============================================================= */
+.neutronic {
+  font-family: neutronic-hangeul, sans-serif;
+  font-style: normal;
+}
+
+.jost {
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+
+/* =============================================================
+   [4] Font System — Generator
+   ============================================================= */
+.gen-title {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.gen-body {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: 100;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.gen-sub {
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+
+/* =============================================================
+   [5] Font System — Webzine
+   ============================================================= */
+.web-body {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.web-title {
+  font-family: "Jost", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 35px;
+  line-height: 1.5;
+}
+
+
+/* =============================================================
+   [6] Layout — Header
+   커피(좌) — 로고(뷰포트 정중앙 absolute) — nav(우)
+   header 자체는 flex, 로고는 header 밖 뷰포트 기준으로 고정
+   ============================================================= */
+#texturing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11000;
+  mix-blend-mode: color-burn;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.texturing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--main-header-top) var(--main-header-x) 0;
+  pointer-events: none;
+}
+
+
+/* =============================================================
+   [7] Component — 커피 버튼
+   크기 변경 → .coffee-img width / height 수정
+   ============================================================= */
+.logo-link,
+.coffee-link {
+  display: inline-flex;
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: var(--cursor-pointer-orange);
+}
+
+.logo-img {
+  width: var(--main-hero-logo-width);
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+}
+
+.coffee-img {
+  width: var(--main-coffee-size);
+  height: var(--main-coffee-size);
+  object-fit: contain;
+}
+
+
+/* =============================================================
+   [9] Component — 내비게이션 버튼 이미지 (bt-zine / bt-dish)
+   크기 변경 → .nav-btn-img__img height 수정
+   ============================================================= */
+.header-nav {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.header-folk-img {
+  width: var(--main-folk-size);
+  height: var(--main-folk-size);
+  object-fit: contain;
+}
+
+
+/* =============================================================
+   [10] Layout — Middle Section (Generate 버튼 영역)
+   header와 footer 사이 남은 공간을 flex: 1로 채움
+   Generate 버튼을 그 안 정중앙에 배치
+   ============================================================= */
+.middle-section {
+  flex: 1;                  /* 남은 세로 공간 전부 차지 */
+  display: flex;
+  align-items: center;      /* 세로 중앙 */
+  justify-content: center;  /* 가로 중앙 */
+}
+
+.home-stage {
+  position: relative;
+  z-index: 10;
+  min-height: 100%;
+  overflow: visible;
+  background: var(--white);
+  padding-bottom: calc(var(--main-ticker-height) + 80px);
+}
+
+.home-hero {
+  position: relative;
+  z-index: 15;
+  min-height: calc(100svh - var(--main-ticker-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--main-hero-logo-top);
+  background: var(--white);
+}
+
+.hero-logo-img {
+  width: var(--main-hero-logo-width);
+  height: auto;
+  object-fit: contain;
+}
+
+.play-section {
+  position: relative;
+  z-index: 12;
+  min-height: calc(var(--main-play-size) + var(--main-play-section-padding-top) + var(--main-ticker-height));
+  padding-top: var(--main-play-section-padding-top);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.play-marquee {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  height: var(--main-play-size);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.play-marquee.is-dragging {
+  cursor: grabbing;
+}
+
+.play-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.play-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--main-play-size);
+  height: var(--main-play-size);
+  margin: 0 var(--main-play-gap) 0 0;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: var(--cursor-pointer-orange, pointer);
+}
+
+.play-img,
+.play-symbol {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.play-symbol {
+  display: none;
+}
+
+.play-card.is-revealed .play-img {
+  transform: scale(1.04);
+}
+
+@keyframes dessertMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+
+/* =============================================================
+   [11] Component — Generate 버튼
+   크기 변경 → .btn-generate__img height 수정
+   ============================================================= */
+.btn-generate {
+  position: fixed;
+  left: 50%;
+  top: var(--main-generate-top);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.home-page .btn-generate {
+  position: relative;
+  left: auto;
+  top: auto;
+  z-index: 30;
+  margin-top: var(--main-generate-offset);
+  transform: none;
+}
+
+.home-page .btn-generate:hover {
+  opacity: 0.88;
+  transform: scale(1.05);
+}
+
+.home-page .btn-generate:active {
+  transform: scale(0.97);
+}
+
+.btn-generate:hover {
+  opacity: 0.88;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.btn-generate:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.btn-generate__img {
+  height: var(--main-generate-height);
+  width: auto;
+  object-fit: contain;
+}
+
+/* =============================================================
+   [12] Layout — Category Footer
+   body flex의 마지막 항목 — 하단에 자연스럽게 위치
+   (body padding: 20px이 이미 적용되어 하단 20px 여백 확보됨)
+   gap 변경 → gap 값 수정
+   ============================================================= */
+.category-footer {
+  flex-shrink: 0;   /* body flex에서 줄어들지 않게 */
+  overflow: visible;
+}
+
+.home-hero .category-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--main-ticker-height) + 34px);
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.site-player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  height: var(--main-player-height);
+  background: var(--web-text);
+  color: var(--white);
+}
+
+.site-ticker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  height: var(--main-ticker-height);
+  overflow: hidden;
+  background: #050505;
+  color: var(--white);
+}
+
+.site-ticker-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  animation: tickerMarquee var(--main-ticker-speed) linear infinite;
+  will-change: transform;
+}
+
+.site-ticker-track span {
+  flex: 0 0 auto;
+  padding-right: 36px;
+  font-family: "Jost", sans-serif;
+  font-size: var(--main-ticker-font-size);
+  line-height: var(--main-ticker-height);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+@keyframes tickerMarquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.playlist-button {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 75;
+  width: var(--main-playlist-size);
+  height: var(--main-playlist-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: var(--cursor-pointer-orange, pointer);
+  touch-action: none;
+  transform: translate3d(var(--main-playlist-start-x), var(--main-playlist-start-y), 0);
+  will-change: transform;
+}
+
+.playlist-button.is-dragging {
+  cursor: grabbing;
+}
+
+.playlist-disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.playlist-button.is-playing .playlist-disc {
+  animation: playlistSpin var(--main-playlist-spin-duration) linear infinite;
+}
+
+@keyframes playlistSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.site-player-copy {
+  position: absolute;
+  right: var(--main-player-copy-right);
+  bottom: var(--main-player-copy-bottom);
+  width: var(--main-player-copy-width);
+  font-family: jost, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.86);
+  word-break: keep-all;
+}
+
+.category-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;      /* 이미지 크기 달라도 하단 기준 정렬 */           
+  margin-bottom: -20px;
+  overflow: visible;
+}
+
+
+/* =============================================================
+   [13] Component — Category Item
+   ============================================================= */
+.category-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  overflow: visible;
+  --category-hover-scale: 1.03;
+}
+
+.category-item:hover {
+  z-index: 30;
+  transform: translateY(-4px);
+}
+
+/* 이미지 래퍼 — 정사각형 비율 유지 */
+/* 이미지 크기 변경 → width 수정 */
+.category-img-wrap {
+  width: 340px;               /* 이미지 크기 — 변경 시 수정 */
+  height: 340px;              /* 이미지 크기 — width와 같은 값으로 수정 */
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-item:hover .category-img-wrap {
+  overflow: visible;
+}
+
+.category-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.category-item:hover .category-img {
+  transform: scale(var(--category-hover-scale));
+}
+
+
+
+/* =============================================================
+   [17] Generator Result Page
+   크기 조절은 아래 변수만 수정하세요.
+   ============================================================= */
+body.generator-page {
+  --generator-left: 73vw;
+  --generator-right: 27vw;
+
+  --generator-orange: #f45f32;
+  --generator-cream: #fbf5ee;
+  --generator-paper: #ffffff;
+
+  --generator-orange-height: 40vh;
+
+  --generator-coffee-size: var(--main-coffee-size);
+  --generator-logo-width: var(--main-hero-logo-width);
+  --generator-nav-width: 72px;
+
+  --side-btn-width: 114px;
+  --side-btn-top: 172px;
+  --side-btn-left: 42px;
+
+  --dessert-stage-width: 100%;
+  --dessert-stage-height: 900px;
+  --dessert-stage-bottom: 20px;
+
+  --generator-background-width: 100%;
+  --generator-background-bottom: 0px;
+
+  --dessert-width: 630px;
+  --dessert-bottom: 0px;
+
+  --info-top-left: 12%;
+  --info-top-right: 9%;
+  --info-top-y: 11.5vh;
+
+  --dessert-title-size: 26px;
+  --dessert-title-weight: 400;
+
+  --tag-height: 25px;
+  --tag-gap: 10px;
+  --tag-margin-top: 16px;
+
+  --ingredient-margin-top: 70px;
+  --ingredient-label-width: 90px;
+  --ingredient-label-size: 16px;
+  --ingredient-text-size: 16px;
+
+  --story-padding-top: 52px;
+  --story-padding-x: 12%;
+  --story-title-size: 17px;
+  --story-body-size: 17px;
+  --story-body-line-height: 1.5;
+  --story-peak-margin-top: 42px;
+
+  --regen-width: 200px;
+  --regen-bottom: 58px;
+  --regen-right: 26%;
+  --regen-font-size: 25px;
+
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--generator-paper);
+}
+
+.generator-page #texturing {
+  opacity: 0.5;
+  mix-blend-mode: color-burn;
+}
+
+/* 전체 2단 레이아웃 */
+.generator-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: var(--generator-left) var(--generator-right);
+  background: var(--generator-paper);
+}
+
+/* 왼쪽 미리보기 영역 */
+.generator-preview {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 커피 아이콘 */
+.generator-coffee {
+  position: absolute;
+  top: 21px;
+  left: 39px;
+  z-index: 10;
+  width: var(--generator-coffee-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: var(--cursor-pointer-orange);
+}
+
+/* 중앙 로고 */
+.generator-logo {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  z-index: 10;
+  width: var(--generator-logo-width);
+  transform: translateX(-50%);
+}
+
+/* 상단 nav */
+.generator-nav {
+  position: absolute;
+  top: 20px;
+  right: 39px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.generator-nav a {
+  display: block;
+  width: var(--generator-nav-width);
+}
+
+.generator-coffee img,
+.generator-logo img,
+.side-actions img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.generator-folk-img {
+  display: block;
+  width: var(--main-folk-size);
+  height: var(--main-folk-size);
+  object-fit: contain;
+}
+
+/* 왼쪽 버튼 */
+.side-actions {
+  position: absolute;
+  top: var(--side-btn-top);
+  left: var(--side-btn-left);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: var(--side-btn-width);
+}
+
+.side-actions a,
+.side-actions button {
+  display: block;
+  width: var(--side-btn-width);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.generator-coffee,
+.generator-logo,
+.generator-nav a,
+.side-actions a,
+.side-actions button,
+.regenerate-btn {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.generator-coffee:hover,
+.generator-logo:hover,
+.generator-nav a:hover,
+.side-actions a:hover,
+.side-actions button:hover,
+.regenerate-btn:hover {
+  opacity: 0.82;
+}
+
+/* 접시 + 디저트 무대 */
+.dessert-stage {
+  position: absolute;
+  left: 0;
+  bottom: var(--dessert-stage-bottom);
+  width: var(--dessert-stage-width);
+  height: min(68vh, var(--dessert-stage-height));
+  transform: none;
+}
+
+.dessert-background-img {
+  position: absolute;
+  left: 50%;
+  bottom: var(--generator-background-bottom);
+  z-index: 1;
+  width: var(--generator-background-width);
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.dessert-img {
+  position: absolute;
+  left: 50%;
+  bottom: var(--dessert-bottom);
+  z-index: 2;
+  width: min(42vw, var(--dessert-width));
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.14s ease;
+  animation: dessertNudge 2.75s ease-in-out infinite;
+  transform-origin: 50% 72%;
+  will-change: transform;
+}
+
+.generator-shell.is-changing .dessert-img,
+.generator-shell.is-changing .info-panel {
+  opacity: 0.42;
+}
+
+/* 오른쪽 패널 */
+.info-panel {
+  position: relative;
+  z-index: 4;
+  height: 100vh;
+  display: grid;
+  grid-template-rows:
+    var(--generator-orange-height)
+    calc(100vh - var(--generator-orange-height));
+  color: var(--web-text);
+  transition: opacity 0.14s ease;
+}
+
+.info-panel-top {
+  position: relative;
+  background: var(--generator-orange);
+  color: var(--white);
+}
+
+.info-top-inner {
+  position: absolute;
+  left: var(--info-top-left);
+  right: var(--info-top-right);
+  top: var(--info-top-y);
+}
+
+/* 디저트 제목 */
+.dessert-title {
+  font-family: neutronic-hangeul, sans-serif;
+  font-weight: var(--dessert-title-weight);
+  font-size: var(--dessert-title-size);
+  line-height: 1.12;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+/* 태그 */
+.dessert-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tag-gap);
+  min-height: var(--tag-height);
+  margin-top: var(--tag-margin-top);
+}
+
+.dessert-tags img {
+  display: block;
+  width: auto;
+  height: var(--tag-height);
+}
+
+/* 재료 정보 */
+.ingredient-list {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--ingredient-margin-top);
+  font-family: neutronic-hangeul, sans-serif;
+  color: var(--white);
+}
+
+.ingredient-list div {
+  display: grid;
+  grid-template-columns: var(--ingredient-label-width) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.ingredient-list dt {
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  font-size: var(--ingredient-label-size);
+  line-height: 1.42;
+}
+
+.ingredient-list dd {
+  font-weight: 500;
+  font-size: var(--ingredient-text-size);
+  line-height: 1.42;
+  word-break: keep-all;
+}
+
+/* 하단 설명 영역 */
+.info-panel-bottom {
+  position: relative;
+  overflow: hidden;
+  background: var(--generator-cream);
+  padding: var(--story-padding-top) var(--story-padding-x) 0;
+}
+
+.story-block {
+  width: 96%;
+  word-break: keep-all;
+}
+
+.story-block--peak {
+  margin-top: var(--story-peak-margin-top);
+}
+
+.story-block h2 {
+  margin-bottom: 18px;
+  font-family: "Jost", sans-serif;
+  font-size: var(--story-title-size);
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--generator-orange);
+}
+
+.story-block p {
+  font-family: neutronic-hangeul, sans-serif;
+  font-size: var(--story-body-size);
+  line-height: var(--story-body-line-height);
+  font-weight: 400;
+  color: #1f1c1a;
+}
+
+/* Regenerate 버튼 */
+.regenerate-btn {
+  position: absolute;
+  right: var(--regen-right);
+  bottom: var(--regen-bottom);
+  width: var(--regen-width);
+  aspect-ratio: 307 / 107;
+  border: 0;
+  background: url("../image/generater/Ellipse 32.svg") center / contain no-repeat;
+  color: #111;
+  font-family: "Jost", sans-serif;
+  font-size: var(--regen-font-size);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.regenerate-btn:active {
+  transform: translateY(3px) scale(0.96);
+}
+
+.regenerate-btn:focus {
+  outline: none;
+}
+
+.regenerate-btn span {
+  position: relative;
+  top: -1px;
+}
+
+/* Generator result image motion */
+.dessert-img.is-pop-in{animation:dessertPopIn .9s cubic-bezier(.16,1,.3,1) both,dessertNudge 2.75s ease-in-out .9s infinite}@keyframes dessertPopIn{0%{opacity:0;transform:translateX(-50%) translateY(28px) scale(.9) rotate(-2deg)}42%{opacity:1;transform:translateX(-50%) translateY(-18px) scale(1.07) rotate(1.8deg)}68%{transform:translateX(-50%) translateY(7px) scale(.97) rotate(-1deg)}84%{transform:translateX(-50%) translateY(-6px) scale(1.025) rotate(.8deg)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1) rotate(0)}}@keyframes dessertNudge{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}28%{transform:translateX(-50%) translateY(-9px) rotate(-1.1deg)}55%{transform:translateX(-50%) translateY(4px) rotate(.9deg)}78%{transform:translateX(-50%) translateY(-5px) rotate(.55deg)}} 
+
+/* 낮은 노트북 화면 대응 */
+@media (max-height: 820px) {
+  body.generator-page {
+    --generator-orange-height: 36vh;
+    --info-top-y: 10.4vh;
+    --ingredient-margin-top: 34px;
+    --story-padding-top: 38px;
+    --story-body-size: 14px;
+    --story-body-line-height: 1.2;
+    --story-peak-margin-top: 24px;
+    --regen-bottom: 18px;
+
+    --dessert-width: 520px;
+    --dessert-bottom: 64px;
+    --generator-background-width: 100%;
+  }
+
+  .story-block h2 {
+    margin-bottom: 14px;
+  }
+}
+
+/* 작은 노트북 폭 대응 */
+@media (max-width: 1400px) {
+  body.generator-page {
+    --generator-left: 72vw;
+    --generator-right: 28vw;
+
+    --generator-coffee-size: var(--main-coffee-size);
+    --generator-logo-width: var(--main-hero-logo-width);
+
+    --dessert-width: 520px;
+    --generator-background-width: 100%;
+
+    --dessert-title-size: 24px;
+    --ingredient-label-size: 15px;
+    --ingredient-text-size: 15px;
+    --ingredient-label-width: 82px;
+
+    --story-title-size: 16px;
+    --story-body-size: 16px;
+
+    --regen-width: 235px;
+    --regen-font-size: 28px;
+    --regen-right: 8%;
+  }
+}
+
+
+/* =============================================================
+   [Cursor System]
+   커서 자산 경로는 CSS 변수로 관리합니다.
+   url() 뒤의 숫자는 hotspot 좌표이며, 마지막 값은 커서 이미지가
+   로드되지 않을 때 사용할 브라우저 기본 fallback입니다.
+   ============================================================= */
+:root {
+  --cursor-default-orange: url("../image/mainpage/cursor_orange.svg") 16 16, auto;
+  --cursor-pointer-orange: url("../image/mainpage/pointer_orange.svg") 8 4, pointer;
+  --cursor-default-green: url("../image/overload/cursor.svg") 16 16, auto;
+  --cursor-pointer-green: url("../image/overload/pointer.svg") 8 4, pointer;
+  --cursor-pen-green: url("../image/overload/pen.svg") 5 27, crosshair;
+}
+
+body,
+body.generator-page {
+  cursor: var(--cursor-default-orange);
+}
+
+a,
+button,
+.nav-btn-img,
+.btn-generate,
+.category-item,
+.generator-coffee,
+.generator-logo,
+.generator-nav a,
+.side-actions a,
+.side-actions button,
+.dessert-img,
+.regenerate-btn {
+  cursor: var(--cursor-pointer-orange);
+}

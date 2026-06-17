@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYBRID — K-DESSERT GENERATER</title>
+  <link rel="stylesheet" href="./src/hybrid.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <script>
+    (function(d) {
+      var config = { kitId: 'alq7npj', scriptTimeout: 3000, async: true },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="texturing">
+    <img src="./image/mainpage/texturing.png" alt="" class="texturing-img" />
+  </div>
+
+  <div class="page-wrapper is-intro" data-page="0">
+    <section class="left-panel" aria-label="HYBRID 이미지 패널">
+      <div class="left-header">
+        <h1 class="left-title jost">HYBRID</h1>
+      </div>
+
+      <div class="left-viewport">
+        <div class="left-track">
+          <div class="left-slide left-slide--intro" data-page="0">
+            <img src="./image/hybrid/mg-hybrid.png" alt="" class="intro-static-img" />
+          </div>
+
+          <div class="left-slide" data-page="1">
+            <img src="./image/hybrid/mg-hybrid.png" alt="" class="intro-static-img intro-static-img--small" />
+          </div>
+
+          <div class="left-slide" data-page="2">
+            <img src="./image/hybrid/grim1-hybrid.svg" alt="두바이 초콜릿" class="graphic-img" style="transform: scale(1);" />
+          </div>
+
+          <div class="left-slide" data-page="3">
+            <img src="./image/hybrid/grim2-hybrid.svg" alt="반으로 갈라진 두바이 초콜릿" class="graphic-img" style="transform: scale(1.02);" />
+          </div>
+
+          <div class="left-slide left-slide--slice" data-page="4">
+            <div class="slice-zone" aria-label="디저트 반갈 인터랙션">
+              <img src="./image/hybrid/grim3-hybrid.svg" alt="마시멜로 쿠키" class="graphic-img slice-img" style="transform: scale(0.95);" />
+              <img src="./image/hybrid/grim4-hybrid.svg" alt="두쫀쿠 단면" class="graphic-img slice-result-img" style="transform: scale(0.95);" />
+              <div class="slice-guide" aria-hidden="true"></div>
+              <div class="slice-progress" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="left-slide" data-page="5">
+            <img src="./image/hybrid/grim4-hybrid.svg" alt="두쫀쿠 단면" class="graphic-img" style="transform: scale(0.95);" />
+          </div>
+
+          <div class="left-slide" data-page="6">
+            <img src="./image/hybrid/grim5-hybrid.svg" alt="여러 조각 쿠키" class="graphic-img" style="transform: scale(1.2);" />
+          </div>
+
+          <div class="left-slide" data-page="7">
+            <img src="./image/hybrid/grim6-hybrid.svg" alt="두쫀쿠 캐릭터" class="graphic-img character-img" style="transform: scale(0.9);" />
+          </div>
+
+          <div class="left-slide left-slide--multi other-dessert-list" data-page="8">
+            <img src="./image/hybrid/grim7-1-hybrid.svg" alt="이종교배 디저트 1" class="graphic-img other-dessert-img other-dessert-img--hybrid-1" data-other="other-1" tabindex="0" />
+            <img src="./image/hybrid/grim7-2-hybrid.svg" alt="이종교배 디저트 2" class="graphic-img other-dessert-img other-dessert-img--hybrid-2" data-other="other-2" tabindex="0" />
+            <img src="./image/hybrid/Yb5AtD.svg" alt="이종교배 디저트 3" class="graphic-img other-dessert-img other-dessert-img--hybrid-3" data-other="other-3" tabindex="0" />
+          </div>
+
+          <div class="left-slide left-slide--interaction" data-page="9">
+            <canvas id="physicsCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="drag-bar" aria-label="페이지 드래그 이동">
+      <img src="./image/hybrid/drag-hybrid.png" alt="" class="drag-icon" aria-hidden="true" />
+    </div>
+
+    <aside class="right-panel" aria-label="HYBRID 텍스트 패널">
+      <nav class="right-nav">
+        <a href="#" class="nav-btn-img" aria-label="언어 선택">
+          <img src="./image/overload/bt-language.svg" alt="KR" class="nav-btn-img__img" />
+        </a>
+        <a href="./index.html" class="nav-btn-img" aria-label="홈으로">
+          <img src="./image/overload/bt-home.svg" alt="home" class="nav-btn-img__img" />
+        </a>
+      </nav>
+
+      <div class="right-viewport">
+        <div class="right-track">
+          <div class="right-slide right-slide--blank" data-page="0" aria-hidden="true"></div>
+
+          <div class="right-slide" data-page="1">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT IT IS</h2>
+              <div class="content-body web-body">
+                <p>이종교배는 <span class="highlight-text">이미 검증된 두 가지 디저트를 결합해 완전히 새로운 형태를 만드는 방식이다.</span> 두 디저트의 핵심 요소가 충돌하면서 원래 어느 쪽에도 없던 새로운 식감과 형태가 만들어진다.</p>
+                <p>그 결과물에는 반드시 새로운 이름이 붙는다. 주로 두 단어의 앞뒤 음절을 잘라 붙인 합성어로, 크루아상과 와플이 만나 크로플이 되고, 크루아상과 누룽지가 만나 크룽지가 되는 식이다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="2">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHAT HAPPENED</h2>
+              <div class="content-body web-body">
+                <p>두바이 초콜릿은 2021년 두바이의 한 제과점에서 시작됐다. 
+                    픽스 디저트 쇼콜라티에<span class="footnote-number">*</span>의 
+                    창업자 사라 하무다는 임신 중 자신이 원하는 디저트를 직접 만들었다. 
+                    중동 전통 디저트 크나페의 재료인 카다이프
+                    <span class="footnote-number">**</span>와 
+                    피스타치오 크림을 초콜릿 껍질 안에 채운 것이었다. 
+                    처음 2년 동안은 두바이 현지에서만 알려진 작은 브랜드에 가까웠다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">* 2021년 두바이에서 설립된 수제 초콜릿 브랜드. 사라 하무다와 남편 예젠 알라니가 공동 창업했다.</p>
+                <p class="footnote">** 가늘게 뽑은 밀 반죽을 실처럼 만든 중동식 면. 기름에 바삭하게 튀겨 디저트의 식감을 만드는 데 쓰인다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="3">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>2023년 말 두바이의 인플루언서 마리아 베헤라가 
+                    <a href="tiktok.com/@mariavehera257" target="_blank" class="inline-link">초콜릿을 반으로 쪼개는 영상</a>을 
+                    틱톡에 올렸다. 바삭하게 부서지는 소리와 주르륵 흐르는 초록색 필링이 담긴 영상은 
+                    1억 3,000만 회 이상의 조회수를 기록했다. 두바이 초콜릿은 그렇게 세계에 알려졌다.</p>
+                <p>2024년 한국에서는 편의점 한정판이 출시됐고, 
+                    백화점 팝업스토어에는 오픈런이 이어졌다. 
+                    직접 구하기 어렵다 보니 중고거래 시장에서는 정가보다 높은 가격에 거래되기도 했다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="4">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>두바이 초콜릿의 인기가 잠잠해질 무렵, 
+                    김포의 한 디저트 전문점이 카다이프와 피스타치오 필링을 
+                    마시멜로로 감싼 새로운 형태를 선보였다. 초콜릿 껍질 대신 
+                    마시멜로를 쓴 것으로, 겉에는 코코아 파우더를 뿌리고 
+                    속에는 바삭한 카다이프와 피스타치오 크림을 채웠다. 
+                    이름은 두바이 쫀득 쿠키, 줄여서 두쫀쿠가 됐다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="5">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>2025년 4월에 등장한 두쫀쿠는 처음 몇 달간 디저트 마니아층 
+                    사이에서 조용히 입소문이 퍼졌다. 먹방 인플루언서들이 하나둘 
+                    소개하면서 언급량이 늘기 시작했고, 연말 들어 장원영을 비롯한 
+                    아이돌들이 잇따라 SNS에 올리면서 유행이 본격 확산됐다. 
+                    12월에는 네이버 관련 검색량이 100만 건을 넘겼다.</p>
+                <p>카다이프 수입량은 2023년 304톤에서 2024년 9,212톤으로 약 30배 늘어났다. 
+                    편의점과 프랜차이즈가 관련 제품을 앞다퉈 출시했고, 
+                    밥집과 횟집 같은 업종까지 두쫀쿠를 팔기 시작했다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">식품의약품안전처 카다이프 수입량 통계, 머니투데이 보도, 2026.01.14.</p>
+                <p class="footnote">〈피드를 점령한 두쫀쿠, SNS 데이터로 살펴보기〉, 2026.01.14.</p>
+              </div>
+            </div>
+          </div>
+
+          
+
+          <div class="right-slide" data-page="6">
+            <div class="right-content">
+              <h2 class="content-title web-title">WHY</h2>
+              <div class="content-body web-body">
+                <p><span class="highlight-text">두쫀쿠는 왜 이렇게 유행했을까?</span><br>
+                    겉에는 코코아 파우더가 뿌려져 있어 손에 쥐면 보송하고 말랑하다. 
+                    한 입 베어 물면 마시멜로가 쫀득하게 늘어나고, 속의 카다이프가 바삭하게 부서진다. 
+                    마시멜로의 단맛 위에 피스타치오의 고소함이 얹히면서 서로 다른 맛과 식감이 한 입 안에서 동시에 겹친다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="7">
+            <div class="right-content right-content--no-title">
+              <div class="content-body web-body">
+                <p>그런데 이 조합이 낯설지 않다. 마시멜로는 이미 쫀득쿠키로 익숙해진 재료고, 
+                    피스타치오는 두바이 초콜릿으로 한 번 검증된 맛이다. 
+                    쫀득한 마시멜로와 바삭한 카다이프의 대비 역시 한몫
+                    했다. 서로 다른 식감이 한 입 안에서 겹치는 방식은 다채로운 
+                    식감을 선호하는 한국 소비자의 취향과도 잘 맞아떨어졌다. 
+                    <span class="highlight-text">전혀 새로운 것이 아니라 이미 
+                        알고 있는 것들이 예상치 못한 방식으로 만난 형태였다.</span> 
+                        완전히 낯선 것보다, 알고 있는 것들이 새롭게 결합했을 때 더 크게 터진다.</p>
+              </div>
+              <div class="footnote-group">
+                <p class="footnote">* 2024년 전후 한국에서 유행한 디저트.
+                     마시멜로를 녹여 속재료를 감싼 형태로 바삭하고 쫀득한 식감이 특징이었다.</p>
+                <p class="footnote">〈말차부터 두쫀쿠까지, SNS가 만든 유행 법칙〉, 리얼푸드, 2026.03.17.><br>
+                〈두쫀쿠 다음 타자, 이번엔 젤리 얼먹!〉, kt nasmedia, 2026.02.27.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="8">
+            <div class="right-content other-content">
+              <h2 class="content-title web-title other-title">OTHERS</h2>
+              <div class="content-body web-body other-default">
+                <p>왼쪽의 디저트에 커서를 올려보세요!</p>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-1">
+                <p>2018년 서울 가로수길의 카페 새들러하우스는 고객에게 서비스로 낼 디저트를 고민하다 
+                    크루아상 반죽을 와플 기계에 눌러 굽기 시작했다. 크루아상의 결이 와플 틀에 눌리며 
+                    겉은 바삭하고 속은 버터 향이 진하게 살아있는 형태였다. 이름은 크로플이 됐다.</p>
+
+<p>코로나로 집에 머무는 시간이 늘어난 2020년, 
+    가정용 와플 기계로 크로플을 만드는 홈카페 레시피가 SNS에 퍼지면서 전국으로 확산됐다. 
+    아이스크림, 생크림, 과일 토핑을 올리는 방식으로 변형되며 카페의 스테디 메뉴로 자리잡았다. 
+    한국에서 유행한 이후 미국에도 수출됐고, 일본에서는 한국 디저트로 소개되며 인기를 끌었다.</p>
+    <div class="footnote-group">
+                <p class="footnote">〈바이라인네트워크, 〈크로플 1인자 새들러하우스가 전용앱을 통해 얻는 것〉, 2022.02.03.</p>
+              </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-2">
+                <p>약과는 고려시대부터 내려온 한과로, 밀가루에 참기름과 꿀을 섞어 반죽하고 기름에 튀긴 뒤 
+                    조청에 담가 만든다. 2022년 할매니얼 트렌드와 맞물려 전통 간식이던 약과가 MZ세대에게 재발견됐고, 
+                    약과를 사기 위해 경쟁하듯 줄을 선다는 뜻의 신조어 '약켓팅'이 등장했다. 카페와 베이커리들은 
+                    이 열풍을 약과와 기존 디저트의 결합으로 이어갔다. 약과쿠키, 약과케이크, 약과도넛. 
+                    전통 재료의 맛과 향이 익숙한 디저트 위에 덧입혀진 형태들이다. CU가 출시한 이웃집 통통이 
+                    약과쿠키는 5일 만에 초도 물량 10만 개가 완판됐고, 한 달 누적 70만 개가 팔렸다.</p>
+                    <div class="footnote-group">
+                <p class="footnote">〈점보도시락부터 약과쿠키까지, 올 상반기 편의점 히트작은〉, 파이낸셜뉴스, 2023.07.24.</p>
+              </div>
+              </div>
+              <div class="content-body web-body other-text" data-other-text="other-3">
+                <p>파리의 베이커리 루바드*가 2022년 처음 선보인 디저트다. 
+                    크루아상을 반으로 갈라 초콜릿 칩 쿠키 반죽을 채우고 위에도 올려 구웠다. 
+                    크루아상의 버터향 나는 층과 쿠키 반죽의 묵직함이 한 입에 들어온다. 
+                    2024년 틱톡을 통해 전 세계로 퍼졌고, 한국에서는 성수동과 홍대를 중심으로 오픈런 매장이 생겼다.</p>
+
+<p>한국에서는 말차, 흑임자, 얼그레이, 피스타치오, 딸기 스모어까지 필링의 종류가 늘어났다. 
+크로플의 원조 새들러하우스는 크루아상 대신 크로플 위에 쿠키 반죽을 올린 
+'쿠로플'을 선보이기도 했다. 크로플, 크룽지에 이어 또 한 번 새로운 디저트의 기반이 됐다.</p>
+ <div class="footnote-group">
+                <p class="footnote">* 파리 9구에 위치한 베이커리. 스테판 루바드가 운영하며 크루키를 처음 개발했다. <br>
+                    〈크로플, 크룽지에 이어 크루키〉, 파이낸셜뉴스, 2024.03.06.</p>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-slide" data-page="9">
+            <div class="right-content interaction-content">
+              <h2 class="content-title web-title">COME</h2>
+              <div class="content-body web-body">
+                <p>어떤 조합을 떠올리셨나요?<br>새로운 이종교배 디저트를 그려주세요!</p>
+              </div>
+
+              <div class="draw-board">
+                <img src="./image/hybrid/canvas.svg" alt="" class="draw-board-frame" aria-hidden="true" />
+                <canvas id="drawCanvas"></canvas>
+                <button id="undoDrawingBtn" class="draw-icon-btn" type="button" aria-label="되돌리기">
+                  <img src="./image/hybrid/back.svg" alt="" aria-hidden="true" />
+                </button>
+                <button id="submitDrawingBtn" class="draw-icon-btn draw-icon-btn--send" type="button" aria-label="제출">
+                  <img src="./image/hybrid/send.svg" alt="" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/hybrid.js"></script>
+</body>
+</html>
